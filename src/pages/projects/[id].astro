@@ -6,6 +6,28 @@ import "../../assets/styles/scss/project-detail.scss";
 export function getStaticPaths() {
   return [
     {
+      params: { id: "tein" },
+      props: {
+        title: "TEIN",
+        date: "DICIEMBRE_2026",
+        image: "Tein",
+        video: "/portfolio/video/tein-promo.mp4",
+        siteUrl: "https://maurezg7.github.io/Tein/",
+        repoUrl: "https://github.com/Maurezg7/Tein",
+        stack: ["Rust", "Slint", "Rodio", "Lofty", "Android", "Windows", "Linux", "FreeBSD"],
+        description:
+          "Tein es un reproductor de música nativo y multiplataforma escrito en Rust, sin Electron ni WebView, disponible para Android (8.0 a 15, 32 y 64 bits), Windows, Linux y FreeBSD. Reúne tu biblioteca local, un buscador por plataforma y descargas en una sola app liviana (APK universal de 22,3 MB), sin cuentas, sin anuncios ni rastreo. Incluye ecualizador de 10 bandas, visualizador FFT conectado al audio real, letras sincronizadas (.lrc), 69 diseños integrados e importación de skins .wsz de Winamp.",
+        highlights: [
+          "Núcleo nativo en Rust con Slint UI, Rodio (audio) y Lofty (etiquetas y portadas), sin Electron ni WebView",
+          "Multiplataforma real: APK universal de Android (ARM 32 y 64 bits), Windows x64, paquetes Linux (.deb, .rpm, Arch, Void) y FreeBSD",
+          "Ecualizador de 10 bandas + preamp con 10 presets, crossfade, velocidad, balance L/R y temporizador de apagado",
+          "Visualizador FFT en vivo y osciloscopio conectados al audio, letras sincronizadas (.lrc) y widget de Android",
+          "69 diseños integrados (incluidos Winamp, Frutiger Aero y temáticos) + importación de skins .wsz de Winamp",
+          "Búsqueda y descarga multiplataforma desde YouTube, SoundCloud, Audius, Spotify y Apple Music directo a tu biblioteca offline",
+        ],
+      },
+    },
+    {
       params: { id: "achique" },
       props: {
         title: "ACHIQUE",
@@ -255,7 +277,7 @@ export function getStaticPaths() {
 }
 
 const { id } = Astro.params;
-const { title, date, image, siteUrl, repoUrl, stack, description, highlights, award, work, team } = Astro.props;
+const { title, date, image, video, siteUrl, repoUrl, stack, description, highlights, award, work, team } = Astro.props;
 ---
 
 <Layout title={`Mauro Gomez - ${title}`}>
@@ -316,7 +338,26 @@ const { title, date, image, siteUrl, repoUrl, stack, description, highlights, aw
       </div>
     </div>
 
-    <div class="detail_body" data-reveal>
+    <div class="detail_body">
+      {video && (
+        <>
+          <div class="detail_section">
+            <h6 data-i18n="projects.video">VIDEO DE PUBLICIDAD</h6>
+            <div class="line"></div>
+          </div>
+          <div class="detail_video">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              poster={`/portfolio/image/projects/${image}.webp`}
+            >
+              <source src={video} type="video/mp4" />
+            </video>
+          </div>
+        </>
+      )}
+
       <div class="detail_section">
         <h6 data-i18n="projects.desc">DESCRIPCIÓN</h6>
         <div class="line"></div>
