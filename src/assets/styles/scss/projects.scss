@@ -1,482 +1,146 @@
-@font-face {
-  font-family: "nNungo";
-  src: url("/portfolio/fonts/nNungo.woff2") format("woff2"), url("/portfolio/fonts/nNungo.ttf") format("truetype");
-}
+@use "kit" as *;
 
-$bg-dark: #0a0a0a;
-$card-bg: #121212;
-$accent: #7dff5a;
-$orange: #ff9a3d;
-$orange-hover: #ffb066;
-$text: #f4f4f4;
-$text-muted: #8a8a8a;
-$border: rgba(255, 255, 255, 0.12);
-$card-clip: polygon(
-  0% 14px,
-  14px 0%,
-  calc(100% - 14px) 0%,
-  100% 14px,
-  100% 100%,
-  14px 100%,
-  0% calc(100% - 14px)
-);
+// =============================================================================
+// Proyectos: registro completo de misiones agrupado por operación
+// =============================================================================
 
-@mixin monospace($size, $weight: 400) {
-  font-family: monospace;
-  font-size: $size;
-  font-weight: $weight;
-}
-
-#container {
-  width: 100%;
-  min-height: 100vh;
+.ops__stats {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6rem 5% 4rem !important;
-  background-color: $bg-dark;
-  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1rem, 2.4vw, 2.4rem);
 
-  h1 {
-    width: 100%;
-    max-width: 1200px;
-    font-family: "nNungo";
-    font-size: clamp(2.5rem, 8vw, 6rem);
-    color: white;
-    line-height: 0.9;
-    text-align: left;
-    margin: 0;
-
-    &:nth-of-type(2) {
-      color: $accent;
-      margin-bottom: 1.4rem;
-    }
-  }
-}
-
-.project-heading {
-  color: $accent;
-  width: 100%;
-  max-width: 1200px;
-  margin-block: 1rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid $border;
-  p { font: 700 .75rem monospace; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .7rem; }
-  #container & h1 { font: 750 clamp(2.5rem, 6vw, 5rem)/1 system-ui, sans-serif; letter-spacing: -.055em; }
-}
-
-.project_container {
-  width: 100%;
-  max-width: 1200px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: 1.5rem;
-  list-style: none;
-  padding: 1.2rem 0 0;
-}
-
-.item_project {
-  width: 100%;
-  position: relative;
-  background-color: $card-bg;
-  display: flex;
-  flex-direction: column;
-  border-radius: 0.85rem;
-  border: 1px solid $border;
-  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
-  overflow: hidden;
-
-  &:hover {
-    transform: translateY(-2px);
-  }
-}
-
-.award_badge {
-  width: 100%;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 0.7rem 1rem !important;
-  @include monospace(0.68rem, 700);
-  color: $orange;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: #0f0f0f;
-  border-bottom: 1px solid rgba(255, 154, 61, 0.28);
-
-  span {
-    white-space: normal;
-  }
-}
-
-.item_project--award .award_badge {
-  justify-content: center;
-  text-align: center;
-  color: #0a0a0a;
-  background: linear-gradient(135deg, $accent 0%, $orange 100%);
-  border-bottom: none;
-}
-
-.container_img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #191d17;
-  padding: clamp(0.5rem, 1.2vw, 1rem);
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #0a0c0a;
-    border-radius: 0.3rem;
-  }
-}
-
-.info_project {
-  padding: 1.1rem 1.15rem 1.15rem !important;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  flex-grow: 1;
-
-  h3 {
-    font-family: "nNungo", "Segoe UI", sans-serif;
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    font-weight: 200;
-    letter-spacing: 0.02em;
-    color: $text;
-    margin: 0;
-    line-height: 0.95;
-  }
-
-  ul {
+  > div {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-
-    li {
-      @include monospace(0.72rem, 700);
-      padding: 0.35rem 0.7rem;
-      border: 1px solid $border;
-      border-radius: 999px;
-      color: rgba(255, 255, 255, 0.78);
-    }
-  }
-}
-
-.section_url {
-  margin-top: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  padding-top: 0.35rem;
-
-  > span {
-    @include monospace(0.78rem, 700);
-    color: $orange;
-    letter-spacing: 0.06em;
+    flex-direction: column-reverse;
+    gap: 0.35rem;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--line-2);
   }
 
-  a {
-    text-decoration: none;
-    background-color: $orange;
-    color: #0a0a0a;
-    padding: 0.65rem 1rem;
-    @include monospace(0.72rem, 700);
-    letter-spacing: 0.04em;
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    clip-path: polygon(12% 0%, 100% 0%, 100% 72%, 88% 100%, 0% 100%, 0% 28%);
-    transition: background 0.25s ease;
-
-    &:hover {
-      background-color: $orange-hover;
-    }
-
-    svg {
-      width: 12px;
-      height: 12px;
-      fill: #0a0a0a;
-      flex-shrink: 0;
-    }
-  }
-
-  .btn_details {
-    background-color: transparent;
-    color: $accent;
-    border: 1.5px solid $accent;
-
-    svg {
-      fill: $accent;
-    }
-
-    &:hover {
-      background-color: rgba(125, 255, 90, 0.12);
-    }
-  }
-
-  .btn_group {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.55rem;
-  }
-}
-
-@media (max-width: 720px) {
-  #container {
-    padding: 5rem 4% 3rem !important;
-  }
-
-  .project_container {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
-  }
-
-  .prin_proj {
-    margin-bottom: 1.4rem;
-  }
-
-  .info_project {
-    padding: 1rem 0.95rem 1.05rem !important;
-
-    h3 {
-      font-size: clamp(1.45rem, 6vw, 2rem);
-    }
-  }
-
-  .award_badge {
-    font-size: 0.62rem;
-    padding: 0.55rem 0.7rem !important;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .section_url {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.65rem;
-
-    .btn_group {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      padding: 0.7rem 0.55rem;
-      font-size: 0.68rem;
-    }
-  }
-}
-
-@media (max-width: 380px) {
-  .section_url .btn_group {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 280px), (max-width: 420px) and (max-height: 420px) {
-  #container {
-    padding: 3.2rem 0.45rem 1.2rem !important;
-
-    h1 {
-      font-size: 1.55rem;
-    }
-  }
-
-  .project_container {
-    gap: 0.8rem;
-    padding-top: 0.6rem;
-  }
-
-  .item_project:hover {
-    transform: none;
-  }
-
-  .info_project {
-    padding: 0.7rem !important;
-    gap: 0.55rem;
-
-    h3 {
-      font-size: 1.25rem;
-    }
-
-    ul li {
-      font-size: 0.62rem;
-      padding: 0.25rem 0.45rem;
-      white-space: normal;
-    }
-  }
-
-  .award_badge {
-    font-size: 0.58rem;
-    padding: 0.4rem 0.5rem !important;
-  }
-
-  .section_url {
-    a {
-      padding: 0.45rem 0.4rem;
-      font-size: 0.58rem;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .item_project,
-  .container_img img,
-  .section_url a {
-    transition: none;
-  }
-
-  .item_project:hover {
-    transform: none;
-
-    img {
-      transform: none;
-    }
-  }
-}
-
-// ---- Redesign polish ----
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
-
-#container h1:nth-of-type(2) {
-  text-shadow: 0 0 32px rgba(125, 255, 90, 0.4);
-}
-
-.project_container {
-  @media (min-width: 1100px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.item_project {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)), $card-bg;
-  backdrop-filter: blur(8px);
-  animation: card-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-
-  @for $i from 1 through 12 {
-    &:nth-child(#{$i}) { animation-delay: #{$i * 0.06}s; }
-  }
-
-  &:hover {
-    border-color: $accent;
-    box-shadow: 0 14px 40px -12px rgba(125, 255, 90, 0.35), 0 0 0 1px rgba(125, 255, 90, 0.4);
-  }
-
-}
-
-.info_project ul li {
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-
-  &:hover {
-    color: #0a0a0a;
-    background: $orange;
-    border-color: $orange;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .item_project { animation: none; }
-}
-
-@media (max-width: 280px), (max-width: 420px) and (max-height: 420px) {
-  .item_project { backdrop-filter: none; }
-}
-
-
-// ---- Award winner highlight ----
-.item_project--award {
-  border-color: $orange;
-
-  @media (min-width: 1100px) { grid-column: span 2; }
-}
-
-@media (prefers-reduced-motion: reduce) { .item_project--award { animation: none; } }
-
-
-// Always clear the fixed navbar, whatever the screen height (the navbar is 10vh tall on desktop)
-#container { padding-top: calc(var(--nav-h, 10vh) + 1.5rem) !important; }
-@media (max-width: 280px), (max-width: 420px) and (max-height: 420px) { #container { padding-top: calc(var(--nav-h, 36px) + 0.4rem) !important; } }
-
-.hack_group {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  padding: 1.4rem !important;
-  border: 1px solid rgba(125, 255, 90, 0.35);
-  background: linear-gradient(160deg, rgba(125, 255, 90, 0.06), rgba(255, 154, 61, 0.03));
-  clip-path: $card-clip;
-}
-
-.hack_group_head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-
-  h2 {
-    @include monospace(clamp(0.95rem, 2.4vw, 1.3rem), 700);
-    color: $accent;
-    letter-spacing: 0.12em;
-  }
-
-  p {
-    @include monospace(0.72rem);
-    color: $text-muted;
-    letter-spacing: 0.06em;
+  dt {
+    color: var(--muted);
+    font: 600 0.64rem/1.2 var(--font-mono);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
+
+  .lcd { font-size: clamp(1.9rem, 3.2vw, 3.3rem); line-height: 1; }
 }
 
-.hack_group_list {
+.ops__group + .ops__group { margin-top: clamp(3rem, 6vw, 5.5rem); }
+
+.ops__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(1rem, 2vw, 1.6rem);
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--green);
+  background: linear-gradient(90deg, rgba(125, 255, 90, 0.07), transparent 60%), rgba(10, 15, 12, 0.6);
+
+  > div { flex: 1; min-width: 0; }
+}
+
+.ops__icon {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 1.5rem;
-  list-style: none;
+  place-items: center;
+  flex: none;
+  width: 2.7rem;
+  height: 2.7rem;
+  color: var(--green);
+  border: 1px solid rgba(125, 255, 90, 0.4);
+  background: rgba(125, 255, 90, 0.06);
 
-  .item_project--award {
-    grid-column: auto;
-  }
+  .icon { width: 1.3rem; height: 1.3rem; }
 }
 
-@media (max-width: 600px) {
-  .hack_group {
-    padding: 0.8rem !important;
-  }
-
-  .hack_group_list {
-    gap: 1rem;
-  }
+.ops__title {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-.hack_group--work {
-  border-color: rgba(255, 154, 61, 0.45);
-  background: linear-gradient(160deg, rgba(255, 154, 61, 0.07), rgba(125, 255, 90, 0.03));
-
-  .hack_group_head h2 { color: $orange; }
+.ops__sub {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font: 600 0.72rem/1.45 var(--font-mono);
+  letter-spacing: 0.05em;
 }
 
-@media (min-width: 800px) {
-  .item_project--work {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+.ops__count {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+  line-height: 1;
+  color: rgba(125, 255, 90, 0.28);
+}
 
-    .award_badge { grid-column: 1 / -1; }
-    .info_project { justify-content: center; }
-  }
+.ops__head--award {
+  border-left-color: var(--orange);
+  background: linear-gradient(90deg, rgba(255, 154, 61, 0.1), transparent 60%), rgba(10, 15, 12, 0.6);
+
+  .ops__icon { color: var(--orange); border-color: rgba(255, 154, 61, 0.45); background: rgba(255, 154, 61, 0.08); }
+  .ops__count { color: rgba(255, 154, 61, 0.34); }
+}
+
+.ops__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(1rem, 1.6vw, 1.8rem);
+}
+
+.ops__grid--solo { grid-template-columns: minmax(0, 1fr); }
+.ops__grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 767px) {
+  .ops__grid--pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+// Grilla general con columnas fijas por tamaño de pantalla. Las tarjetas que quedan
+// solas en la última fila se estiran (y pasan a horizontal si hay espacio).
+.ops__grid--auto { grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ops__grid--auto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ops__grid--auto[data-rem2="1"] > .mcard:last-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) and (max-width: 1023px) {
+  .ops__grid--auto[data-rem2="1"] > .mcard:last-child { @include mcard-wide; }
+}
+
+@media (min-width: 1024px) and (max-width: 1799px) {
+  .ops__grid--auto { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ops__grid--auto[data-rem3="1"] > .mcard:last-child { grid-column: 1 / -1; @include mcard-wide; }
+  .ops__grid--auto[data-rem3="2"] > .mcard:last-child { grid-column: span 2; @include mcard-wide; }
+}
+
+@media (min-width: 1800px) and (max-width: 2799px) {
+  .ops__grid--auto { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ops__grid--auto[data-rem4="1"] > .mcard:last-child { grid-column: 1 / -1; @include mcard-wide; }
+  .ops__grid--auto[data-rem4="2"] > .mcard:nth-last-child(-n + 2),
+  .ops__grid--auto[data-rem4="3"] > .mcard:last-child { grid-column: span 2; @include mcard-wide; }
+}
+
+@media (min-width: 2800px) {
+  .ops__grid--auto { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ops__grid--auto[data-rem5="1"] > .mcard:last-child { grid-column: 1 / -1; @include mcard-wide; }
+  .ops__grid--auto[data-rem5="2"] > .mcard:nth-last-child(-n + 2) { grid-column: span 2; @include mcard-wide; }
+  .ops__grid--auto[data-rem5="2"] > .mcard:last-child { grid-column: span 3; }
+  .ops__grid--auto[data-rem5="3"] > .mcard:last-child { grid-column: span 3; @include mcard-wide; }
+  .ops__grid--auto[data-rem5="4"] > .mcard:last-child { grid-column: span 2; @include mcard-wide; }
+}
+
+@media (max-width: 420px) {
+  .ops__head { gap: 0.75rem; padding: 0.75rem 0.8rem; }
+  .ops__icon { width: 2.2rem; height: 2.2rem; }
+  .ops__count { display: none; }
+}
+
+@media (max-width: 280px), (max-width: 420px) and (max-height: 420px) {
+  .ops__stats, .ops__icon, .ops__sub { display: none; }
 }

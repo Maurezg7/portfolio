@@ -1,70 +1,259 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import ProjectImage from "../components/ProjectImage.astro";
+import Icon from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projectById, projects } from "../data/projects";
 import "../assets/styles/scss/welcome.scss";
 
 const featured = [
-  { id: "meetflow", name: "MeetFlow", file: "MeetFlow", tag: "Experiencia laboral", label: "home.feat.meet.tag", key: "meet", text: "App de videollamadas con sala de espera y anfitriones, hecha en equipo ágil en No Country." },
-  { id: "achique", name: "Achique", file: "Achique", tag: "Argentina Space", key: "ach", text: "Bloqueo de streams piratas en vivo: cada orden la aprueba y firma un juez de turno. 1.er puesto en el Desafío Fútbol." },
-  { id: "tein", name: "Tein", file: "Tein", tag: "Rust · App nativa", label: "home.feat.tein.tag", key: "tein", text: "Reproductor de música nativo en Rust para Android y PC, con espectro FFT, 69 diseños, skins de Winamp y descargas." },
-  { id: "sem-salta", name: "SEM Salta", file: "SEM", tag: "PunaTech", key: "sem", text: "Pagos de estacionamiento medido con MercadoPago y panel de administración. Hecho para la Municipalidad de Salta." },
-  { id: "cazatalentos", name: "Cazatalentos", file: "Cazatalentos", tag: "Monad", key: "caz", text: "Registro on-chain de quién creyó primero en un artista, con un contrato inmutable en Solidity." },
+  { id: "meetflow", key: "meet", text: "App de videollamadas con sala de espera y anfitriones, hecha en equipo ágil en No Country." },
+  { id: "achique", key: "ach", text: "Bloqueo de streams piratas en vivo: cada orden la aprueba y firma un juez de turno. 1.er puesto en el Desafío Fútbol." },
+  { id: "tein", key: "tein", text: "Reproductor de música nativo en Rust para Android y PC, con espectro FFT, 69 diseños, skins de Winamp y descargas." },
+  { id: "sem-salta", key: "sem", text: "Pagos de estacionamiento medido con MercadoPago y panel de administración. Hecho para la Municipalidad de Salta." },
+  { id: "cazatalentos", key: "caz", text: "Registro on-chain de quién creyó primero en un artista, con un contrato inmutable en Solidity." },
+].map((f) => ({ ...f, project: projectById(f.id)! }));
+
+const lang = "/portfolio/image/languages/";
+const loadout = [
+  { name: "Java", icon: "java.svg" },
+  { name: "Spring Boot", icon: "springboot.svg" },
+  { name: "React", icon: "react.svg" },
+  { name: "C", icon: "c.svg" },
+  { name: "C++", icon: "cplusplus.svg" },
+  { name: "Go", icon: "go.svg", wide: true },
+  { name: "Rust", icon: "rust.svg", learning: true },
+];
+
+const ticker = [
+  { text: "SYS ONLINE" },
+  { text: "JAVA" },
+  { text: "SPRING BOOT" },
+  { text: "SPRING SECURITY" },
+  { text: "POSTGRESQL" },
+  { text: "DOCKER" },
+  { text: "REACT" },
+  { text: "C · C++" },
+  { text: "GO" },
+  { text: "RUST · APRENDIENDO", key: "home.tick.rust" },
+  { text: "1.ER PUESTO · ARGENTINA SPACE", key: "home.tick.first" },
+  { text: "2.º PUESTO · PUNATECH", key: "home.tick.second" },
+  { text: "DISPONIBLE PARA TRABAJAR", key: "contact.ready" },
 ];
 ---
-<Layout title="Mauro Gomez - Full Stack">
-  <div class="portfolio-home">
-    <section class="intro" aria-labelledby="intro-name">
-      <div class="intro-copy">
-        <p class="eyebrow"><i></i><span data-i18n="home.status">Disponible para nuevos proyectos</span></p>
-        <h1 id="intro-name">Mauro<br />Gomez<span>.</span></h1>
-        <h2 data-i18n="home.role">Desarrollador full stack</h2>
-        <p class="summary" data-i18n="home.line">Desarrollo APIs en Java con Spring Boot e interfaces en React. También programo en C y estoy aprendiendo Rust.</p>
-        <div class="intro-links">
-          <a class="primary" href="/portfolio/projects/"><span data-i18n="home.cta2">Ver proyectos</span><b aria-hidden="true">↗</b></a>
-          <a href="/portfolio/aboutme/" data-i18n="home.cta">Sobre mí</a>
-        </div>
-      </div>
-      <figure class="sentinel">
-        <div class="sentinel-art">
-          <img src="/portfolio/image/brand/nodus-focus.webp" srcset="/portfolio/image/brand/nodus-focus-sm.webp 400w, /portfolio/image/brand/nodus-focus.webp 564w" sizes="(max-width: 700px) 92vw, (max-width: 1200px) 44vw, 530px" width="564" height="496" fetchpriority="high" decoding="async" alt="NODUS" />
-          <span class="figure-id" aria-hidden="true">FIG. 01 / MG</span>
-        </div>
-        <figcaption><strong>NODUS</strong><span data-i18n="home.nodus">El centinela que conecta backend, frontend y datos.</span></figcaption>
-      </figure>
-    </section>
 
-    <div class="stack-strip">
-      <a class="eyebrow" href="/portfolio/skills/">Stack <span aria-hidden="true">↗</span></a>
-      <ul>
-        {["Java", "Spring Boot", "React", "C", "Rust"].map((name) => <li>
-          <img src={`/portfolio/image/languages/${name.toLowerCase().replace(" ", "")}.svg`} width="22" height="22" alt="" />
-          {name}{name === "Rust" && <small data-i18n="home.learning">aprendiendo</small>}
-        </li>)}
-      </ul>
+<Layout title="Mauro Gomez - Full Stack">
+  <section class="hero" data-scene data-live aria-labelledby="hero-title">
+    <canvas class="hero__hangar" data-hangar aria-hidden="true"></canvas>
+    <div class="hero__beams" aria-hidden="true"></div>
+    <svg class="hero__cables" viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+      <g class="cable cable--a">
+        <path d="M930 -10 C 940 150, 1090 190, 1130 -10" />
+        <path class="cable__lit" d="M930 -10 C 940 150, 1090 190, 1130 -10" />
+      </g>
+      <g class="cable cable--b">
+        <path d="M1040 -10 C 1035 250, 1290 270, 1310 -10" />
+        <path class="cable__lit" d="M1040 -10 C 1035 250, 1290 270, 1310 -10" />
+        <rect class="cable__plug" x="1158" y="196" width="26" height="12" />
+      </g>
+      <g class="cable cable--c">
+        <path d="M1190 -10 C 1205 120, 1350 140, 1400 -10" />
+        <path class="cable__lit" d="M1190 -10 C 1205 120, 1350 140, 1400 -10" />
+      </g>
+      <g class="cable cable--d">
+        <path d="M1418 -10 C 1420 170, 1330 230, 1460 300" />
+        <path class="cable__lit" d="M1418 -10 C 1420 170, 1330 230, 1460 300" />
+      </g>
+    </svg>
+
+    <div class="hero__grid shell">
+      <div class="hero__copy">
+        <p class="hero__status intro" style="--i:0">
+          <i class="led"></i><span data-i18n="home.status">Disponible para nuevos proyectos</span><b aria-hidden="true">// UNIT MG-07</b>
+        </p>
+        <h1 id="hero-title" class="hero__title intro" style="--i:1">
+          <span class="glitch" data-text="MAURO">MAURO</span>
+          <span class="hero__title-2"><span class="glitch hero__outline" data-text="GOMEZ">GOMEZ</span><em>.</em></span>
+        </h1>
+        <p class="caption-bar intro" style="--i:2">
+          <span>BACKEND</span><i></i><span>FRONTEND</span><i></i><span data-i18n="home.genre.systems">SISTEMAS</span>
+        </p>
+        <h2 class="hero__role intro" style="--i:3" data-i18n="home.role">Desarrollador full stack</h2>
+        <p class="hero__summary intro" style="--i:4" data-i18n="home.line">
+          Desarrollo APIs en Java con Spring Boot e interfaces en React. También programo en C, C++ y Go, y estoy aprendiendo Rust.
+        </p>
+        <div class="hero__actions intro" style="--i:5">
+          <a class="btn btn--primary" href="/portfolio/projects/">
+            <Icon name="folder" /><span data-i18n="home.cta2">Ver proyectos</span><Icon name="arrow-right" />
+          </a>
+          <a class="btn btn--ghost" href="/portfolio/aboutme/">
+            <Icon name="user" /><span data-i18n="home.cta">Sobre mí</span>
+          </a>
+          <span class="hero__socials">
+            <a class="btn btn--ghost btn--icon" href="https://github.com/Maurezg7" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+            <a class="btn btn--ghost btn--icon" href="https://www.linkedin.com/in/maurezg7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          </span>
+        </div>
+        <dl class="hero__stats intro" style="--i:6" data-activate>
+          <div class="stat">
+            <dt data-i18n="home.stat.l1">Hackathon Argentina Space</dt>
+            <dd><span class="lcd" data-ghost="8" data-count="1">1</span><span class="stat__unit" data-i18n="home.stat.u1">.ER PUESTO</span></dd>
+          </div>
+          <div class="stat">
+            <dt data-i18n="home.stat.l2">Hackathon PunaTech</dt>
+            <dd><span class="lcd" data-ghost="8" data-count="2">2</span><span class="stat__unit" data-i18n="home.stat.u2">.º PUESTO</span></dd>
+          </div>
+          <div class="stat">
+            <dt data-i18n="home.stat.l3">Hackathons, trabajo y personales</dt>
+            <dd><span class="lcd" data-ghost="88" data-count={projects.length}>{projects.length}</span><span class="stat__unit" data-i18n="home.stat.u3">PROYECTOS</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="unit intro" style="--i:2">
+        <div class="unit__stage" data-stage>
+          <canvas class="unit__orbit unit__orbit--back" data-orbit="back" aria-hidden="true"></canvas>
+          <div class="unit__monitor">
+            <div class="unit__screen">
+              <img
+                src="/portfolio/image/brand/nodus-focus.webp"
+                srcset="/portfolio/image/brand/nodus-focus-sm.webp 400w, /portfolio/image/brand/nodus-focus.webp 564w"
+                sizes="(max-width: 1023px) 90vw, 40vw"
+                width="564"
+                height="496"
+                fetchpriority="high"
+                decoding="async"
+                alt="NODUS, el mecha centinela de este portfolio"
+                data-i18n-alt="home.nodus.alt"
+              />
+              <span class="unit__scan" aria-hidden="true"></span>
+            </div>
+            <div class="unit__hud" aria-hidden="true">
+              <span class="unit__corners"></span>
+              <span class="unit__tag unit__tag--tl">FIG.01 // NODUS</span>
+              <span class="unit__tag unit__tag--tr"><i class="led led--red"></i>REC <b data-timecode>00:00:00:00</b></span>
+              <span class="unit__tag unit__tag--bl">SYNC <b data-sync>98.6</b>%</span>
+              <span class="unit__tag unit__tag--br"><Icon name="code" />CORE LOCK</span>
+              <span class="unit__lock">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 9" />
+                  <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity=".5" />
+                  <path d="M50 2v18M50 80v18M2 50h18M80 50h18" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </span>
+              <span class="unit__meter"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <canvas class="unit__orbit unit__orbit--front" data-orbit="front" aria-hidden="true"></canvas>
+        </div>
+        <figcaption class="unit__caption">
+          <strong><Icon name="hexagon" />NODUS</strong>
+          <span data-i18n="home.nodus">El centinela que conecta backend, frontend y datos.</span>
+        </figcaption>
+      </figure>
     </div>
 
-    <section class="selected" aria-labelledby="featured-title">
-      <header>
-        <div><p class="eyebrow">Portfolio / 01</p><h2 id="featured-title" data-i18n="home.feat.title">Proyectos destacados</h2></div>
-        <a class="award" href="/portfolio/projects/achique/"><span data-i18n="home.award">1.er puesto · Hackathon Argentina Space</span> ↗</a>
-      </header>
-      <div class="featured-grid">
-        {featured.map((project, index) => <a class="featured-card" href={`/portfolio/projects/${project.id}/`}>
-          <div class="project-cover">
-            <ProjectImage file={project.file} sizes={index < 2 ? "(max-width: 700px) 92vw, (max-width: 1200px) 46vw, 566px" : "(max-width: 700px) 92vw, (max-width: 1200px) 30vw, 372px"} />
-          </div>
-          <div class="project-copy">
-            <div class="project-meta"><span data-i18n={project.label}>{project.tag}</span><span aria-hidden="true">/ 0{index + 1}</span></div>
-            <h3>{project.name}<span aria-hidden="true">↗</span></h3>
-            <p data-i18n={`home.feat.${project.key}`}>{project.text}</p>
-          </div>
-        </a>)}
+    <div class="hero__ticker" aria-hidden="true">
+      <div class="ticker">
+        {[0, 1].map(() => ticker.map((item) => <span data-i18n={item.key}>{item.text}</span>))}
       </div>
-      <a class="all-projects" href="/portfolio/projects/" data-i18n="home.feat.all">Ver todos los proyectos</a>
-    </section>
-    <section class="contact-band">
-      <h2 data-i18n="home.cta.title">Construyamos algo juntos</h2>
-      <a class="primary" href="/portfolio/contact/"><span data-i18n="home.cta.btn">Contactame</span> ↗</a>
-    </section>
-  </div>
+    </div>
+    <a class="hero__cue" href="#loadout">
+      <span data-i18n="home.scroll">Explorar</span><Icon name="chevron-down" />
+    </a>
+  </section>
+
+  <section class="loadout shell" id="loadout" aria-labelledby="loadout-title">
+    <SectionHead
+      idx="01"
+      icon="cpu"
+      kicker="Equipamiento"
+      kickerKey="home.loadout.kicker"
+      code="LOADOUT"
+      title="Stack principal"
+      titleKey="home.loadout.title"
+      id="loadout-title"
+    >
+      <a slot="aside" class="btn btn--ghost btn--sm" href="/portfolio/skills/">
+        <Icon name="grid" /><span data-i18n="home.loadout.all">Ver arsenal completo</span><Icon name="arrow-right" />
+      </a>
+    </SectionHead>
+    <ul class="slots" role="list" style={`--count:${loadout.length}`}>
+      {loadout.map((tech, i) => (
+        <li class="slot plate" data-reveal style={`--d:${i * 60}ms`}>
+          <span class="slot__idx" aria-hidden="true">S-{String(i + 1).padStart(2, "0")}</span>
+          <span class="slot__socket"><img class:list={[{ "is-wide": tech.wide }]} src={lang + tech.icon} alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
+          <span class="slot__name">{tech.name}</span>
+          {tech.learning
+            ? <span class="tag"><Icon name="book" /><span data-i18n="skills.tag.learning">APRENDIENDO</span></span>
+            : <span class="tag tag--level"><Icon name="check" /><span data-i18n="home.loadout.equipped">EQUIPADO</span></span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="missions shell" aria-labelledby="missions-title">
+    <SectionHead
+      idx="02"
+      icon="target"
+      kicker="Registro de misiones"
+      kickerKey="home.feat.kicker"
+      code="PRJ-SEL"
+      title="Proyectos destacados"
+      titleKey="home.feat.title"
+      id="missions-title"
+    >
+      <a slot="aside" class="award-link" href="/portfolio/projects/achique/">
+        <Icon name="trophy" /><span data-i18n="home.award">1.er puesto · Hackathon Argentina Space</span><Icon name="arrow-up-right" />
+      </a>
+    </SectionHead>
+    <div class="missions__grid">
+      {featured.map((f, i) => (
+        <ProjectCard
+          project={f.project}
+          index={i + 1}
+          variant={i < 2 ? "feature" : "default"}
+          text={f.text}
+          textKey={`home.feat.${f.key}`}
+          sizes={i < 2 ? "(max-width: 700px) 92vw, (max-width: 1023px) 92vw, 46vw" : "(max-width: 700px) 92vw, (max-width: 1023px) 46vw, 31vw"}
+        />
+      ))}
+    </div>
+    <div class="missions__more" data-reveal>
+      <a class="btn btn--ghost" href="/portfolio/projects/">
+        <Icon name="folder" /><span data-i18n="home.feat.all">Ver todos los proyectos</span><Icon name="arrow-right" />
+      </a>
+    </div>
+  </section>
+
+  <section class="transmit shell" aria-labelledby="transmit-title">
+    <div class="transmit__panel" data-reveal data-live>
+      <span class="transmit__hazard hazard" aria-hidden="true"></span>
+      <div class="transmit__copy">
+        <p class="kicker"><Icon name="radar" /><span data-i18n="home.cta.kicker">Canal abierto</span></p>
+        <h2 id="transmit-title" class="transmit__title" data-i18n="home.cta.title">Construyamos algo juntos</h2>
+        <p class="transmit__lead" data-i18n="home.cta.lead">Contame tu idea o tu búsqueda y lo hablamos.</p>
+        <div class="transmit__actions">
+          <a class="btn btn--warn" href="/portfolio/contact/">
+            <Icon name="send" /><span data-i18n="home.cta.btn">Contactame</span><Icon name="arrow-right" />
+          </a>
+          <a
+            class="btn btn--ghost"
+            href="/portfolio/docs/Mauro_Gomez_CV_Java_ES.pdf"
+            data-href-es="/portfolio/docs/Mauro_Gomez_CV_Java_ES.pdf"
+            data-href-en="/portfolio/docs/Mauro_Gomez_CV_Java_EN.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="download" /><span data-i18n="cv.title">DESCARGAR CV</span>
+          </a>
+        </div>
+      </div>
+      <svg class="transmit__wave" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="w1" d="M0 60 Q 25 10 50 60 T 100 60 T 150 60 T 200 60 T 250 60 T 300 60 T 350 60 T 400 60" />
+        <path class="w2" d="M0 60 Q 25 95 50 60 T 100 60 T 150 60 T 200 60 T 250 60 T 300 60 T 350 60 T 400 60" />
+        <path class="w3" d="M0 60 H 400" />
+      </svg>
+    </div>
+  </section>
 </Layout>

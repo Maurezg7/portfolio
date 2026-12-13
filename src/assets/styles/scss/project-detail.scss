@@ -1,366 +1,480 @@
-@font-face {
-  font-family: "nNungo";
-  src: url("/portfolio/fonts/nNungo.woff2") format("woff2"), url("/portfolio/fonts/nNungo.ttf") format("truetype");
-}
+@use "kit" as *;
 
-$bg-dark: #0a0a0a;
-$accent: #7dff5a;
-$accent-hover: #ffb066;
-$orange: #ff9a3d;
-$text-muted: #888;
-$text-dim: rgba(255, 255, 255, 0.75);
-$border-subtle: rgba(255, 255, 255, 0.2);
-$card-clip: polygon(0% 20px, 20px 0%, calc(100% - 20px) 0%, 100% 20px, 100% 100%, 20px 100%, 0% calc(100% - 20px));
+// =============================================================================
+// Detalle de proyecto: expediente de misión con monitor, ficha y navegación
+// =============================================================================
 
-@mixin monospace($size, $weight: 400) {
-  font-family: monospace;
-  font-size: $size;
-  font-weight: $weight;
-}
+.mission {
+  --accent: var(--green);
+  --accent-glow: var(--green-glow);
 
-#detail_container {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6rem 5% 4rem !important;
-  background-color: $bg-dark;
-  box-sizing: border-box;
-  gap: 2.5rem;
-}
-
-.back_btn {
-  width: 100%;
-  max-width: 1200px;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  @include monospace(0.85rem, 700);
-  color: $text-muted;
-  text-decoration: none;
-  letter-spacing: 0.08em;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: $accent;
-  }
-
-  svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
+  &[data-tone="award"] {
+    --accent: var(--orange);
+    --accent-glow: var(--orange-glow);
   }
 }
 
-.detail_hero {
-  width: 100%;
-  max-width: 1200px;
+.mission__crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
+  margin-bottom: clamp(1.2rem, 3vw, 2.4rem);
+  color: var(--dim);
+  font: 650 0.7rem/1.3 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.8rem;
+    color: var(--green);
+    text-decoration: none;
+    border: 1px solid rgba(125, 255, 90, 0.35);
+    background: rgba(125, 255, 90, 0.04);
+    transition: background 0.2s ease;
+
+    .icon { width: 1rem; height: 1rem; transition: transform 0.3s var(--ease-out); }
+    &:hover { background: rgba(125, 255, 90, 0.12); .icon { transform: translateX(-3px); } }
+  }
+
+  [aria-current] { color: var(--muted); overflow-wrap: anywhere; }
+}
+
+// ---- Cabecera: monitor + datos ---------------------------------------------------------
+.mission__head {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 5rem);
 }
 
-.detail_img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+.mission__media { position: relative; }
+
+.mission__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 0.85rem;
-  border: 1px solid $border-subtle;
-  background: #171a15;
-  padding: clamp(0.5rem, 1vw, 1rem);
+  background: radial-gradient(80% 80% at 50% 40%, rgba(125, 255, 90, 0.06), transparent 70%), #050806;
+  clip-path: chamfer(26px);
 
   img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: #0a0c0a;
-    border-radius: 0.35rem;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, 0.2) 2px 3px),
+      radial-gradient(120% 95% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.55));
   }
 }
 
-.detail_header {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+.mission__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -25%;
+  height: 25%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(125, 255, 90, 0.12) 85%, rgba(210, 255, 200, 0.32) 99%, transparent);
+  animation: mission-scan 6s linear infinite;
 }
 
-.detail_meta {
-  display: flex;
+.mission__hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--accent);
+  font: 700 0.6rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+.mission__corners {
+  position: absolute;
+  inset: -10px;
+  --bk-c: var(--accent);
+  --bk-l: 26px;
+  --bk-w: 2px;
+  @include brackets;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.mission__tag {
+  position: absolute;
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.detail_date {
-  @include monospace(0.8rem, 900);
-  color: $orange;
-  letter-spacing: 0.06em;
-}
-
-.detail_award {
-  @include monospace(0.7rem, 900);
-  background-color: $accent;
-  color: #121212;
-  padding: 0.25rem 1.2rem !important;
-  clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-}
-
-.detail_header h1 {
-  font-family: "nNungo";
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  color: $accent;
-  line-height: 0.95;
-  margin: 0;
-}
-
-.detail_stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
-  padding: 0;
-
-  li {
-    @include monospace(0.75rem, 700);
-    padding: 0.4rem 0.8rem;
-    border: 1.5px solid $border-subtle;
-    border-radius: 20px;
-    color: rgba(255, 255, 255, 0.7);
-    white-space: nowrap;
-  }
-}
-
-.detail_actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-self: flex-start;
-}
-
-.detail_site_btn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  background-color: $orange;
-  color: #121212;
-  padding: 0.8rem 1.5rem !important;
-  @include monospace(0.85rem, 700);
-  clip-path: polygon(15% 0%, 100% 0%, 100% 75%, 85% 100%, 0% 100%, 0% 25%);
-  transition: background 0.25s ease;
-  align-self: flex-start;
-
-  &:hover {
-    background-color: $accent-hover;
-  }
-
-  svg {
-    width: 14px;
-    height: 14px;
-    fill: #121212;
-  }
-}
-
-.detail_site_btn--ghost {
-  background-color: transparent;
-  color: $accent;
-  border: 1.5px solid $accent;
-
-  svg {
-    fill: $accent;
-  }
-
-  &:hover {
-    background-color: rgba(125, 255, 90, 0.12);
-  }
-}
-
-.detail_body {
-  width: 100%;
-  max-width: 1200px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-.detail_section {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-
-  h6 {
-    @include monospace(clamp(0.7rem, 2vw, 0.9rem));
-    color: $text-muted;
-    white-space: nowrap;
-  }
-
-  .line {
-    flex-grow: 1;
-    border-bottom: 1px solid $border-subtle;
-  }
-}
-
-.detail_video {
-  width: 100%;
-  max-width: 960px;
-  aspect-ratio: 16 / 9;
-  margin: 0 auto 1rem;
+  gap: 0.45rem;
+  max-width: calc(100% - 32px);
+  padding: 0.38rem 0.55rem;
   overflow: hidden;
-  border-radius: 0.85rem;
-  border: 1px solid $border-subtle;
-  background: #14111c;
-  padding: clamp(0.4rem, 1vw, 0.85rem);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  background: rgba(4, 6, 5, 0.82);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 
-  video {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border-radius: 0.45rem;
-    background: #090710;
-    object-fit: contain;
+  .icon { width: 0.9rem; height: 0.9rem; }
+
+  &--tl { top: 16px; left: 16px; }
+  &--tr { top: 16px; right: 16px; color: var(--ink-2); }
+  &--br { bottom: 16px; right: 16px; }
+}
+
+.mission__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--accent);
+  font: 700 0.74rem/1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  .icon { width: 1.15rem; height: 1.15rem; }
+}
+
+.mission__title {
+  margin: 0.5rem 0 1rem;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(3rem, 5.8vw, 7.2rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.mission__meta,
+.mission__stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mission__meta { margin-bottom: 1rem; }
+
+.mission__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line-2);
+  background: rgba(10, 15, 12, 0.8);
+  color: var(--orange);
+  font: 650 0.68rem/1.35 var(--font-mono);
+  letter-spacing: 0.1em;
+
+  .icon { width: 1rem; height: 1rem; }
+
+  &--award {
+    color: #160b02;
+    background: linear-gradient(90deg, var(--orange), #ffb877);
+    border-color: var(--orange);
+    font-weight: 750;
+  }
+
+  &--work {
+    color: var(--green);
+    border-color: rgba(125, 255, 90, 0.45);
+    background: rgba(125, 255, 90, 0.08);
   }
 }
 
-.detail_desc {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  font-size: clamp(0.95rem, 2vw, 1.1rem);
-  color: $text-dim;
-  line-height: 1.7;
-  margin-bottom: 1rem;
+.mission__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
 }
 
-.detail_highlights {
-  list-style: none;
-  padding: 0;
+// ---- Cuerpo ------------------------------------------------------------------------------
+.mission__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  margin-top: clamp(2.8rem, 6vw, 5.5rem);
+}
+
+.mission__main {
+  display: grid;
+  gap: clamp(2.2rem, 4vw, 3.4rem);
+  min-width: 0;
+}
+
+.mission__h {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+  color: var(--ink);
+  font: 750 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  > span:first-child {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.3rem;
+    height: 1.55rem;
+    background: var(--accent);
+    color: #061004;
+    font-size: 0.7rem;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+
+  .icon { width: 1.15rem; height: 1.15rem; color: var(--accent); }
+  i { flex: 1; min-width: 1.5rem; height: 1px; background: linear-gradient(90deg, var(--line-3), transparent); }
+}
+
+.mission__desc {
+  max-width: 75ch;
+  color: var(--ink-2);
+  font-size: clamp(1rem, 1.2vw, 1.14rem);
+  line-height: 1.8;
+}
+
+.mission__points {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: 0.6rem;
 
   li {
-    @include monospace(0.9rem);
-    color: $text-dim;
-    padding-left: 1.2rem;
     position: relative;
+    padding: 0.85rem 1rem 0.85rem 2.9rem;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent), var(--hull-1);
+    color: var(--ink-2);
+    line-height: 1.55;
 
+    // Marca de verificación dibujada (el texto lo reemplaza el traductor sin tocarla).
     &::before {
-      content: "▸";
+      content: "";
       position: absolute;
-      left: 0;
-      color: $accent;
+      left: 1.05rem;
+      top: 1.15rem;
+      width: 0.85rem;
+      height: 0.45rem;
+      border-left: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      transform: rotate(-45deg);
     }
   }
 }
 
-.detail_team {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.mission__video {
+  position: relative;
+  padding: 10px;
+  background: var(--hull-2);
+  clip-path: chamfer(22px);
+
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
 }
 
-.team_member {
+.mission__team {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+// ---- Ficha lateral ---------------------------------------------------------------------
+.mission__side {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem);
+}
+
+.telemetry {
+  --cut: 18px;
+  padding: 1.2rem 1.3rem 1.3rem;
+}
+
+.telemetry__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--accent);
+  font: 750 0.74rem/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  .icon { width: 1.1rem; height: 1.1rem; }
+}
+
+.telemetry__rows {
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--line-2);
+
+    &:last-child { border-bottom: 0; }
+  }
+
+  dt {
+    color: var(--dim);
+    font: 650 0.62rem/1.3 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    color: var(--ink);
+    font: 650 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-align: right;
+  }
+
+  .lcd { font-size: 1.6rem; line-height: 1; }
+}
+
+.telemetry__ok {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  text-decoration: none;
-  @include monospace(0.85rem, 700);
-  color: rgba(255, 255, 255, 0.8);
-  border: 1.5px solid $border-subtle;
-  padding: 0.5rem 1rem !important;
-  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
-  transition: color 0.2s ease, border-color 0.2s ease;
+  color: var(--green) !important;
+}
 
-  &:hover {
-    color: $accent;
-    border-color: $accent;
+// ---- Navegación entre misiones ---------------------------------------------------------------
+.mission__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.6rem);
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  padding-top: clamp(1.4rem, 3vw, 2.4rem);
+  border-top: 1px solid var(--line-2);
+}
+
+.jump {
+  --cut: 16px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon label" "icon title";
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  padding: 1.1rem 1.3rem;
+  color: var(--ink);
+  text-decoration: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: background 0.25s ease;
   }
 
-  svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
-    flex-shrink: 0;
+  &::before { z-index: -2; background: var(--hull-2); clip-path: chamfer(); }
+  &::after { z-index: -1; background: var(--line-2); clip-path: frame(); }
+
+  > .icon {
+    grid-area: icon;
+    width: 1.6rem;
+    height: 1.6rem;
+    color: var(--green);
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  &__label {
+    grid-area: label;
+    color: var(--muted);
+    font: 650 0.64rem/1.2 var(--font-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  &__code {
+    position: absolute;
+    top: 1.1rem;
+    right: calc(var(--cut) + 0.6rem);
+    color: var(--dim);
+    font: 600 0.6rem/1 var(--font-mono);
+    letter-spacing: 0.14em;
+  }
+
+  &__title {
+    grid-area: title;
+    font-family: var(--font-cond);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  &:hover {
+    &::before { background: linear-gradient(90deg, rgba(125, 255, 90, 0.1), transparent 70%), var(--hull-2); }
+    &::after { background: rgba(125, 255, 90, 0.6); }
+    .jump__title { color: var(--green); }
+  }
+
+  &--prev:hover > .icon { transform: translateX(-4px); }
+
+  &--next {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label icon" "title icon";
+    text-align: right;
+
+    .jump__code { right: auto; left: 1.3rem; }
+    &:hover > .icon { transform: translateX(4px); }
   }
 }
 
-@media (max-width: 768px) {
-  .detail_hero {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
+// De top -25% a 110% (135% del marco) con transform: 135 / 25 = 540% de la altura propia.
+@keyframes mission-scan { to { transform: translateY(540%); } }
 
-  #detail_container {
-    padding-top: 4rem;
-  }
+// ---- Responsivo ------------------------------------------------------------------------------
+@media (max-width: 1023px) {
+  .mission__head,
+  .mission__body { grid-template-columns: minmax(0, 1fr); }
+  .mission__title { font-size: clamp(2.8rem, 14vw, 6.5rem); }
+  .mission__side { position: static; }
+}
+
+@media (max-width: 640px) {
+  .mission__nav { grid-template-columns: minmax(0, 1fr); }
+  .mission__actions .btn { flex: 1 1 auto; }
+  .mission__tag--br { display: none; }
+  .mission__points li { padding: 0.75rem 0.85rem 0.75rem 2.6rem; }
+  .mission__points li::before { left: 0.9rem; top: 1.05rem; }
+}
+
+@media (max-width: 380px) {
+  .mission__tag { font-size: 0.5rem; padding: 0.3rem 0.4rem; }
+  .mission__tag--tl { top: 10px; left: 10px; }
+  .mission__tag--tr { top: 10px; right: 10px; }
+  .jump__code { display: none; }
 }
 
 @media (max-width: 280px), (max-width: 420px) and (max-height: 420px) {
-  #detail_container {
-    padding: 3.2rem 0.45rem 1.2rem !important;
-    gap: 1rem;
-  }
-
-  .detail_header h1 {
-    font-size: 1.45rem;
-  }
-
-  .detail_stack li,
-  .detail_highlights li,
-  .detail_desc {
-    font-size: 0.72rem;
-  }
-
-  .detail_site_btn {
-    padding: 0.5rem 0.7rem !important;
-    font-size: 0.62rem;
-  }
-
-  .detail_award {
-    white-space: normal;
-  }
+  .mission__hud, .mission__crumbs [aria-current], .mission__crumbs > span[aria-hidden] { display: none; }
+  .mission__title { font-size: 2rem; }
+  .mission__h { font-size: 0.62rem; letter-spacing: 0.1em; }
+  .jump { padding: 0.8rem; }
+  .jump__title { font-size: 1.2rem; }
 }
-
-
-// ---- Redesign polish ----
-@keyframes detail-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-
-.detail_hero > * { animation: detail-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-.detail_hero > :nth-child(2) { animation-delay: 0.12s; }
-.detail_body { animation: detail-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.18s backwards; }
-
-.detail_header h1 { text-shadow: 0 0 32px rgba(125, 255, 90, 0.45); }
-
-.detail_stack li {
-  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-
-  &:hover { color: #0a0a0a; background: $orange; border-color: $orange; }
-}
-
-.detail_body {
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
-  backdrop-filter: blur(8px);
-}
-
-.detail_highlights li {
-  transition: transform 0.2s ease, border-color 0.2s ease;
-
-  &:hover { transform: translateX(6px); border-color: $accent; }
-}
-
-@media (max-width: 900px) {
-  .detail_hero { grid-template-columns: 1fr; gap: 1.6rem; }
-}
-
-@media (prefers-reduced-motion: reduce) { .detail_hero > * { animation: none; } }
-@media (max-width: 280px), (max-width: 420px) and (max-height: 420px) { .detail_body { backdrop-filter: none; padding: 0.5rem; } .detail_img { box-shadow: none; } }
-
-
-// Always clear the fixed navbar, whatever the screen height
-#detail_container { padding-top: calc(var(--nav-h, 10vh) + 1.5rem) !important; }
-@media (max-width: 280px), (max-width: 420px) and (max-height: 420px) { #detail_container { padding-top: calc(var(--nav-h, 36px) + 0.4rem) !important; } }

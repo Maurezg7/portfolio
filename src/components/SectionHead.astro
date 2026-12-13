@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import type { IconName } from "./Icon.astro";
+
+interface Props {
+  idx: string;
+  kicker: string;
+  kickerKey?: string;
+  icon?: IconName;
+  code?: string;
+  title: string;
+  titleKey?: string;
+  accent?: string;
+  accentKey?: string;
+  /** Sin espacio entre el título y el acento (por ejemplo, HABLE + MOS). */
+  tight?: boolean;
+  lead?: string;
+  leadKey?: string;
+  level?: "h1" | "h2";
+  id?: string;
+}
+
+const { idx, kicker, kickerKey, icon, code, title, titleKey, accent, accentKey, tight = false, lead, leadKey, level = "h2", id } = Astro.props;
+const Heading = level;
+const titleClass = level === "h1" ? "page-title" : "sec-head__title";
+---
+
+<header class="sec-head" data-reveal>
+  <p class="sec-head__meta">
+    <span class="sec-head__idx" aria-hidden="true">{idx}</span>
+    <span class="kicker">{icon && <Icon name={icon} />}<span data-i18n={kickerKey}>{kicker}</span></span>
+    <i class="sec-head__rule" aria-hidden="true"></i>
+    {code && <span class="sec-head__code stencil" aria-hidden="true">{code}</span>}
+  </p>
+  <div class="sec-head__row">
+    <Heading class={titleClass} id={id} data-scramble>
+      <span data-i18n={titleKey}>{title}</span>{accent && (tight ? <em data-i18n={accentKey}>{accent}</em> : <> <em data-i18n={accentKey}>{accent}</em></>)}
+    </Heading>
+    <slot name="aside" />
+  </div>
+  {lead && <p class="sec-head__lead" data-i18n={leadKey}>{lead}</p>}
+  <slot />
+</header>

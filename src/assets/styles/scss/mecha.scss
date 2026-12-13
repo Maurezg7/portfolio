@@ -1,0 +1,1010 @@
+@use "kit" as *;
+
+// =============================================================================
+// NODUS · Retro Mecha OS — sistema de diseño global
+// Anime mecha de los 80/90: cabina, placas blindadas, líneas de panel, HUD,
+// luces indicadoras, franjas de peligro, grano de película y scanlines.
+// =============================================================================
+
+@font-face {
+  font-family: "Heavitas";
+  src: url("/portfolio/fonts/Heavitas.woff2") format("woff2"), url("/portfolio/fonts/Heavitas.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "nNungo";
+  font-weight: 100 900;
+  src: url("/portfolio/fonts/nNungo.woff2") format("woff2"), url("/portfolio/fonts/nNungo.ttf") format("truetype");
+  font-display: swap;
+}
+
+// ---- Tokens -------------------------------------------------------------------
+:root {
+  --void: #040605;
+  --hull-0: #070a08;
+  --hull-1: #0a0f0c;
+  --hull-2: #0e1511;
+  --hull-3: #142018;
+  --hull-4: #1b2a20;
+  --line: rgba(170, 255, 150, 0.09);
+  --line-2: rgba(170, 255, 150, 0.17);
+  --line-3: rgba(170, 255, 150, 0.3);
+  --ink: #e8f1e3;
+  --ink-2: #c4cec0;
+  --muted: #94a190;
+  --dim: #64705f;
+  --green: #7dff5a;
+  --green-2: #b9ffa1;
+  --green-3: #3fbf2a;
+  --green-glow: rgba(125, 255, 90, 0.42);
+  --orange: #ff9a3d;
+  --orange-2: #ffc488;
+  --orange-glow: rgba(255, 154, 61, 0.42);
+  --red: #ff4b4b;
+  --cyan: #5ce1ff;
+
+  --font-display: "Heavitas", "Arial Black", "Helvetica Neue", system-ui, sans-serif;
+  --font-cond: "nNungo", "Bebas Neue", "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Noto Sans", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --gutter: clamp(1rem, 4vw, 6rem);
+  --nav-h: 4.25rem;
+  --cut: 16px;
+  --bw: 1px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-mech: cubic-bezier(0.7, 0, 0.2, 1);
+  --sec-gap: clamp(4rem, 9vw, 9rem);
+
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 768px) {
+  :root { --nav-h: 3.75rem; --cut: 12px; }
+}
+
+@media (max-width: 280px), (max-width: 420px) and (max-height: 420px) {
+  :root { --nav-h: 2.5rem; --cut: 8px; }
+}
+
+// ---- Base ---------------------------------------------------------------------
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  // Tipografía fluida: 16px en laptops, ~18px en 1080p, ~20px en 1440p/2K y ~24px en 4K/TV.
+  font-size: clamp(16px, calc(12.5px + 0.295vw), 28px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: dark;
+  background: var(--void);
+  scrollbar-color: var(--green-3) var(--hull-0);
+  scrollbar-width: thin;
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  hanging-punctuation: first;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (max-width: 280px) { html { font-size: 13px; } }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(110% 55% at 85% -12%, rgba(125, 255, 90, 0.075), transparent 62%),
+    radial-gradient(80% 45% at -10% 105%, rgba(255, 154, 61, 0.05), transparent 60%),
+    var(--void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+main { display: block; width: 100%; }
+
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+ul[role="list"], ol[role="list"] { list-style: none; }
+.icon { flex: none; display: inline-block; vertical-align: middle; overflow: visible; }
+
+::selection { background: var(--green); color: #061004; }
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; top: 0.6rem; left: 0.6rem; z-index: 5000;
+  padding: 0.7rem 1rem; background: var(--green); color: #061004;
+  font: 700 0.8rem/1 var(--font-mono); letter-spacing: 0.08em; text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+  &:focus-visible { transform: none; }
+}
+
+// ---- Layout -------------------------------------------------------------------
+.shell {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+.page {
+  padding-top: calc(var(--nav-h) + clamp(1.5rem, 4vw, 4rem));
+  padding-bottom: var(--sec-gap);
+}
+
+// ---- Atmósfera: grano de película, scanlines y viñeta ----------------------------
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+
+  i { position: absolute; display: block; }
+
+  &__grain {
+    inset: -64px;
+    background-image: var(--noise);
+    background-size: 180px 180px;
+    opacity: 0.06;
+    animation: fx-grain 0.8s steps(5) infinite;
+    will-change: transform;
+  }
+
+  &__scan {
+    inset: 0;
+    background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, 0.26) 2px 3px);
+    opacity: 0.3;
+  }
+
+  &__vignette {
+    inset: 0;
+    background: radial-gradient(120% 100% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
+  }
+}
+
+@keyframes fx-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-24px, 16px); }
+  40% { transform: translate(18px, -30px); }
+  60% { transform: translate(-12px, 34px); }
+  80% { transform: translate(30px, 8px); }
+  100% { transform: translate(0, 0); }
+}
+
+// ---- Marco HUD de la pantalla (solo pantallas anchas con mouse) ------------------
+.hud-frame {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  font: 600 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(125, 255, 90, 0.42);
+
+  &__corners {
+    position: absolute;
+    inset: calc(var(--nav-h) + 10px) 12px 12px;
+    --bk-c: rgba(125, 255, 90, 0.32);
+    --bk-l: 18px;
+    --bk-w: 1px;
+    @include brackets;
+  }
+
+  &__side {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    white-space: nowrap;
+    transform-origin: left top;
+    transform: rotate(-90deg) translateX(-50%);
+    display: flex;
+    gap: 1.4em;
+    align-items: center;
+
+    b { color: var(--green); font-weight: 700; }
+    i { width: 2.2rem; height: 1px; background: currentColor; display: block; }
+  }
+
+  &__ruler {
+    position: absolute;
+    right: 1.1rem;
+    top: 50%;
+    height: 34vh;
+    width: 10px;
+    transform: translateY(-50%);
+    background: repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 8px) right / 6px 100% no-repeat,
+      repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 40px) right / 10px 100% no-repeat;
+    opacity: 0.8;
+  }
+
+  &__marker {
+    position: absolute;
+    right: 100%;
+    top: 0;
+    margin-right: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green);
+    transform: translateY(calc(var(--hud-p, 0) * 34vh - 50%));
+    will-change: transform;
+
+    &::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-block: 4px solid transparent;
+      border-left: 6px solid var(--green);
+    }
+  }
+
+  &__coords {
+    position: absolute;
+    right: 2.4rem;
+    bottom: 1.1rem;
+    display: flex;
+    gap: 1.6em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+  .hud-frame { display: block; }
+}
+
+// ---- Secuencia de arranque (solo primera visita de la sesión) ---------------------
+.boot { display: none; }
+
+.is-boot .boot {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: boot-gone 0.01s 1.75s forwards;
+
+  &__door {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgba(170, 255, 150, 0.06) calc(12.5% - 1px) 12.5%),
+      linear-gradient(180deg, var(--hull-1), var(--hull-0));
+    animation: 0.55s 1.15s var(--ease-mech) forwards;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 0.65rem;
+      background: repeating-linear-gradient(-45deg, var(--orange) 0 0.6rem, #0b0b0b 0.6rem 1.2rem);
+    }
+
+    &--top { top: 0; animation-name: door-up; &::after { bottom: 0; } }
+    &--bottom { bottom: 0; animation-name: door-down; &::after { top: 0; } }
+  }
+
+  &__console {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(30rem, 92vw);
+    padding: clamp(0.8rem, 3vw, 1.3rem) clamp(0.9rem, 3.4vw, 1.5rem);
+    transform: translate(-50%, -50%);
+    font: 600 clamp(0.62rem, 1.6vw, 0.85rem)/1.9 var(--font-mono);
+    letter-spacing: 0.08em;
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green-glow);
+    animation: boot-console 0.2s 1.05s forwards;
+
+    // Placa de terminal atornillada sobre las compuertas: la costura con franjas queda detrás
+    // y ninguna línea se cruza con ella.
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+
+    &::before {
+      background:
+        repeating-linear-gradient(180deg, rgba(125, 255, 90, 0.035) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, var(--hull-2), var(--hull-0));
+      clip-path: chamfer(var(--cut));
+    }
+
+    &::after {
+      background: rgba(125, 255, 90, 0.42);
+      clip-path: frame(var(--cut), 1px);
+    }
+
+    p { opacity: 0; animation: boot-line 0.01s forwards; white-space: pre; overflow: hidden; }
+    p:nth-child(1) {
+      animation-delay: 0.05s;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px dashed rgba(125, 255, 90, 0.25);
+    }
+    p:nth-child(2) { animation-delay: 0.22s; }
+    p:nth-child(3) { animation-delay: 0.36s; }
+    p:nth-child(4) { animation-delay: 0.5s; }
+    p:nth-child(5) { animation-delay: 0.64s; }
+    p:nth-child(6) { animation-delay: 0.78s; color: var(--orange); }
+    b { color: var(--ink); font-weight: 700; }
+    .warn { color: var(--orange); }
+  }
+
+  &__bar {
+    margin-top: 0.9rem;
+    height: 6px;
+    border: 1px solid rgba(125, 255, 90, 0.5);
+    padding: 1px;
+
+    i {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: boot-bar 0.85s 0.15s steps(14) forwards;
+    }
+  }
+}
+
+.is-boot.boot-skip .boot {
+  animation-delay: 0.3s;
+  .boot__door { animation-delay: 0s; animation-duration: 0.3s; }
+  .boot__console { animation-delay: 0s; }
+}
+
+@keyframes boot-line { to { opacity: 1; } }
+@keyframes boot-bar { to { transform: scaleX(1); } }
+@keyframes boot-console { to { opacity: 0; transform: translate(-50%, -50%) scale(0.96); } }
+@keyframes door-up { to { transform: translateY(-101%); } }
+@keyframes door-down { to { transform: translateY(101%); } }
+@keyframes boot-gone { to { visibility: hidden; opacity: 0; pointer-events: none; } }
+
+// ---- Retícula del cursor (mouse) ------------------------------------------------
+.reticle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 3000;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+
+  &.is-on { opacity: 1; }
+
+  i {
+    position: absolute;
+    left: -17px;
+    top: -17px;
+    width: 34px;
+    height: 34px;
+    --bk-c: rgba(125, 255, 90, 0.85);
+    --bk-l: 8px;
+    --bk-w: 1.5px;
+    @include brackets;
+    transition: inset 0.25s var(--ease-out), width 0.25s var(--ease-out), height 0.25s var(--ease-out), left 0.25s var(--ease-out), top 0.25s var(--ease-out), transform 0.35s var(--ease-out), filter 0.25s;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 3px;
+      height: 3px;
+      margin: -1.5px 0 0 -1.5px;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+  }
+
+  b {
+    position: absolute;
+    left: 24px;
+    top: 14px;
+    font: 700 0.56rem/1 var(--font-mono);
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+
+  &.is-lock {
+    i {
+      left: -24px;
+      top: -24px;
+      width: 48px;
+      height: 48px;
+      --bk-c: var(--orange);
+      transform: rotate(45deg);
+      filter: drop-shadow(0 0 6px var(--orange-glow));
+      &::before { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+    }
+    b { opacity: 1; transform: none; }
+  }
+
+  &.is-down i { transform: scale(0.82) rotate(45deg); }
+}
+
+// ---- Tipografía de sistema --------------------------------------------------------
+.stencil {
+  font: 600 0.66rem/1.2 var(--font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 650 0.74rem/1.3 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+
+  .icon { width: 1.05rem; height: 1.05rem; }
+}
+
+// Rótulo metálico con puntos (al estilo de los títulos de género del anime de los 90).
+.caption-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.55em;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.1vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  span {
+    background: linear-gradient(180deg, #ffffff 0%, #e3eadf 36%, #8a9488 50%, #c4ccc1 68%, #f6f8f4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.95));
+  }
+
+  i {
+    width: 0.32em;
+    height: 0.32em;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    transform: rotate(45deg);
+  }
+}
+
+// Título con aberración cromática (rojo/cian) y cortes de glitch ocasionales.
+.glitch {
+  position: relative;
+  display: inline-block;
+
+  &::before,
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.75;
+  }
+
+  &::before {
+    color: var(--red);
+    clip-path: inset(0 0 58% 0);
+    transform: translate(-0.035em, 0);
+    animation: glitch-a 7.3s steps(1) infinite;
+  }
+
+  &::after {
+    color: var(--cyan);
+    clip-path: inset(52% 0 0 0);
+    transform: translate(0.035em, 0);
+    animation: glitch-b 5.9s steps(1) infinite;
+  }
+}
+
+// Cortes breves: cada fotograma dura un instante y vuelve a ocultarse.
+@keyframes glitch-a {
+  0%, 90%, 93.5%, 100% { transform: translate(-0.02em, 0); clip-path: inset(0 0 100% 0); }
+  90.1% { transform: translate(-0.06em, 0.01em); clip-path: inset(12% 0 62% 0); }
+  91.2% { transform: translate(0.05em, 0); clip-path: inset(48% 0 30% 0); }
+  92.4% { transform: translate(-0.03em, 0); clip-path: inset(70% 0 8% 0); }
+}
+
+@keyframes glitch-b {
+  0%, 86%, 90.2%, 100% { transform: translate(0.02em, 0); clip-path: inset(100% 0 0 0); }
+  86.1% { transform: translate(0.06em, -0.01em); clip-path: inset(30% 0 46% 0); }
+  87.5% { transform: translate(-0.05em, 0); clip-path: inset(62% 0 14% 0); }
+  88.9% { transform: translate(0.03em, 0); clip-path: inset(8% 0 78% 0); }
+}
+
+// Dígitos de panel LCD con segmentos "apagados" detrás.
+.lcd {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+  text-shadow: 0 0 14px var(--green-glow);
+
+  &::before {
+    content: attr(data-ghost);
+    position: absolute;
+    inset: 0;
+    color: rgba(125, 255, 90, 0.07);
+    text-shadow: none;
+  }
+
+  &--orange {
+    color: var(--orange);
+    text-shadow: 0 0 14px var(--orange-glow);
+    &::before { color: rgba(255, 154, 61, 0.08); }
+  }
+}
+
+// ---- Piezas -----------------------------------------------------------------------
+.led {
+  --c: var(--green);
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--c);
+  box-shadow: 0 0 0.55rem var(--c), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  animation: led-blink 2.6s steps(1, end) infinite;
+
+  &--orange { --c: var(--orange); animation-duration: 1.9s; }
+  &--red { --c: var(--red); animation: led-rec 1.2s steps(1, end) infinite; }
+  &--cyan { --c: var(--cyan); }
+  &--still { animation: none; }
+  &--off { background: transparent; box-shadow: inset 0 0 0 1px var(--dim); }
+}
+
+@keyframes led-blink {
+  0%, 84% { opacity: 1; }
+  86%, 90% { opacity: 0.25; }
+  92%, 100% { opacity: 1; }
+}
+
+@keyframes led-rec {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.15; }
+}
+
+.hazard {
+  background: repeating-linear-gradient(-45deg, var(--orange) 0 0.55rem, #0b0b0b 0.55rem 1.1rem);
+}
+
+.seam {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: var(--sec-gap) calc(var(--sec-gap) * 0.55);
+
+  i { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-3), var(--line)); }
+  i:last-child { background: linear-gradient(90deg, var(--line), var(--line-3)); }
+  b {
+    width: 3.5rem;
+    height: 0.45rem;
+    @extend .hazard;
+  }
+}
+
+// Placa blindada: fondo y contorno con esquinas cortadas en pseudo-elementos,
+// así el foco del teclado (outline) del propio elemento no queda recortado.
+.plate {
+  --plate-bg: linear-gradient(170deg, rgba(255, 255, 255, 0.035), transparent 45%), var(--hull-2);
+  --plate-edge: var(--line-2);
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: background 0.3s ease;
+  }
+
+  &::before { z-index: -2; background: var(--plate-bg); clip-path: chamfer(); }
+  &::after { z-index: -1; background: var(--plate-edge); clip-path: frame(); }
+}
+
+// Tornillos en las cuatro esquinas.
+.screws {
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #43503f 0 1.6px, transparent 2.2px) top left / 6px 6px,
+    radial-gradient(circle, #43503f 0 1.6px, transparent 2.2px) top right / 6px 6px,
+    radial-gradient(circle, #43503f 0 1.6px, transparent 2.2px) bottom left / 6px 6px,
+    radial-gradient(circle, #43503f 0 1.6px, transparent 2.2px) bottom right / 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.brackets {
+  position: absolute;
+  inset: var(--bk-inset, 10px);
+  pointer-events: none;
+  @include brackets;
+  transition: inset 0.45s var(--ease-out), opacity 0.3s ease;
+}
+
+// ---- Botones blindados ------------------------------------------------------------
+.btn {
+  --btn-bg: var(--green);
+  --btn-fg: #061004;
+  --btn-cut: 10px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  min-height: 2.95rem;
+  padding: 0.4rem 1.35rem;
+  border: 0;
+  background: none;
+  color: var(--btn-fg);
+  font: 700 0.8rem/1.1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    clip-path: polygon(0 0, calc(100% - var(--btn-cut)) 0, 100% var(--btn-cut), 100% 100%, var(--btn-cut) 100%, 0 calc(100% - var(--btn-cut)));
+  }
+
+  &::before {
+    z-index: -2;
+    background: var(--btn-bg);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  // Barrido de luz al pasar el mouse: se desplaza el degradado dentro de la propia
+  // silueta del botón (mover la capa la dibujaría fuera, sobre lo que esté al lado).
+  &::after {
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%) 100% 0 / 300% 100% no-repeat;
+  }
+
+  .icon { width: 1.15em; height: 1.15em; transition: transform 0.3s var(--ease-out); }
+
+  &:hover::after { background-position: 0 0; transition: background-position 0.75s var(--ease-out); }
+  &:hover .icon--arrow-right,
+  &:hover .icon--chevrons-right,
+  &:hover .icon--send { transform: translateX(3px); }
+  &:hover .icon--arrow-up-right,
+  &:hover .icon--external { transform: translate(2px, -2px); }
+  &:hover .icon--download { transform: translateY(2px); }
+  &:active { transform: translateY(1px) scale(0.985); }
+
+  &--primary:hover { --btn-bg: var(--green-2); filter: drop-shadow(0 0 14px var(--green-glow)); }
+
+  &--warn {
+    --btn-bg: var(--orange);
+    --btn-fg: #160b02;
+    &:hover { --btn-bg: var(--orange-2); filter: drop-shadow(0 0 14px var(--orange-glow)); }
+  }
+
+  // Contorno: relleno translúcido + borde con la misma geometría.
+  &--ghost {
+    --btn-bg: rgba(125, 255, 90, 0.05);
+    --btn-fg: var(--green);
+    --btn-edge: rgba(125, 255, 90, 0.55);
+
+    &::after {
+      background: var(--btn-edge);
+      clip-path: polygon(
+        0 0, 0 calc(100% - var(--btn-cut)), var(--btn-cut) 100%, 100% 100%, 100% var(--btn-cut), calc(100% - var(--btn-cut)) 0, 0 0,
+        1px 1px, calc(100% - var(--btn-cut) - 0.41px) 1px, calc(100% - 1px) calc(var(--btn-cut) + 0.41px), calc(100% - 1px) calc(100% - 1px),
+        calc(var(--btn-cut) + 0.41px) calc(100% - 1px), 1px calc(100% - var(--btn-cut) - 0.41px), 1px 1px
+      );
+      transition: background 0.25s ease;
+    }
+
+    &:hover {
+      --btn-bg: rgba(125, 255, 90, 0.14);
+      --btn-edge: var(--green);
+      &::after { transition: background 0.25s ease; }
+    }
+  }
+
+  &--ghost-warn {
+    --btn-bg: rgba(255, 154, 61, 0.06);
+    --btn-fg: var(--orange);
+    --btn-edge: rgba(255, 154, 61, 0.55);
+    &:hover { --btn-bg: rgba(255, 154, 61, 0.16); --btn-edge: var(--orange); }
+  }
+
+  &--sm {
+    --btn-cut: 8px;
+    min-height: 2.45rem;
+    padding: 0.35rem 0.95rem;
+    font-size: 0.7rem;
+    gap: 0.5em;
+  }
+
+  &--icon {
+    --btn-cut: 9px;
+    width: 2.95rem;
+    padding: 0;
+    .icon { width: 1.2rem; height: 1.2rem; }
+  }
+
+  &--sm.btn--icon { width: 2.45rem; }
+
+  &[disabled],
+  &[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
+}
+
+@media (pointer: coarse) {
+  .btn { min-height: 3rem; }
+  .btn--sm { min-height: 2.75rem; }
+  .btn--icon { width: 3rem; }
+  .btn--sm.btn--icon { width: 2.75rem; }
+}
+
+// ---- Chips y etiquetas ------------------------------------------------------------
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.32rem 0.62rem;
+  border: 1px solid var(--line-2);
+  background: rgba(14, 21, 17, 0.85);
+  color: var(--ink-2);
+  font: 600 0.7rem/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+
+  &::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    flex: none;
+    background: var(--green-3);
+  }
+
+  &:hover { color: var(--green); border-color: rgba(125, 255, 90, 0.5); }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.18rem 0.45rem;
+  font: 700 0.58rem/1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c9f5bc;
+  background: rgba(125, 255, 90, 0.12);
+  border: 1px solid rgba(125, 255, 90, 0.3);
+
+  .icon { width: 0.9rem; height: 0.9rem; }
+
+  &--next { color: var(--orange-2); background: rgba(255, 154, 61, 0.1); border-color: rgba(255, 154, 61, 0.35); }
+  &--level { color: var(--ink-2); background: rgba(255, 255, 255, 0.05); border-color: var(--line-2); }
+}
+
+// ---- Encabezado de sección -------------------------------------------------------
+.sec-head {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.6rem, 3.5vw, 3rem);
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+
+  &__idx {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.6rem;
+    height: 1.6rem;
+    padding: 0 0.4rem;
+    background: var(--green);
+    color: #061004;
+    font: 800 0.72rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+
+  &__rule {
+    flex: 1;
+    min-width: 2rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-3), transparent);
+  }
+
+  &__code { color: var(--dim); white-space: nowrap; }
+
+  &__meta .kicker { white-space: nowrap; }
+
+  @media (max-width: 560px) {
+    &__code { display: none; }
+  }
+
+  @media (max-width: 340px) {
+    &__meta .kicker { white-space: normal; }
+  }
+
+  &__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+
+  &__title {
+    font-family: var(--font-cond);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6.4vw, 6.4rem);
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow: 0 0 40px rgba(125, 255, 90, 0.12);
+
+    em { font-style: normal; color: var(--green); text-shadow: 0 0 30px var(--green-glow); }
+  }
+
+  &__lead {
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  }
+}
+
+// Título de página (h1 de las páginas interiores).
+.page-title {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 10vw, 9.5rem);
+  line-height: 0.84;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--ink);
+
+  em { font-style: normal; color: var(--green); text-shadow: 0 0 34px var(--green-glow); }
+}
+
+// Texto que se decodifica: el texto real queda en su lugar (invisible) y una capa
+// aria-hidden muestra los caracteres aleatorios encima, sin mover el diseño.
+.is-scrambling {
+  position: relative;
+  color: transparent !important;
+  text-shadow: none !important;
+
+  > :not(.scramble-fx) { visibility: hidden; }
+}
+
+.scramble-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// ---- Aparición: los bloques "se encienden" al entrar en pantalla ---------------------
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not(.is-in) { opacity: 0; }
+  [data-reveal].is-in { animation: power-on 0.85s var(--ease-out) var(--d, 0s) backwards; }
+}
+
+@keyframes power-on {
+  0% { opacity: 0; transform: translateY(22px); clip-path: inset(0 0 100% 0); filter: brightness(2.4) saturate(0.4); }
+  35% { opacity: 1; filter: brightness(1.7); }
+  100% { opacity: 1; transform: none; clip-path: inset(-30% -30% -30% -30%); filter: none; }
+}
+
+// ---- Bloques [data-live] fuera de pantalla: sus animaciones en bucle quedan en pausa --------
+// (fx.ts pone .is-idle). Al volver a la vista siguen desde donde estaban.
+[data-live].is-idle,
+[data-live].is-idle::before,
+[data-live].is-idle::after,
+[data-live].is-idle *,
+[data-live].is-idle *::before,
+[data-live].is-idle *::after {
+  animation-play-state: paused !important;
+}
+
+// ---- Transición entre páginas: apagado y encendido de CRT ------------------------
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: crt-off 0.3s cubic-bezier(0.7, 0, 0.84, 0) both; }
+  ::view-transition-new(root) { animation: crt-on 0.55s 0.2s var(--ease-out) both; }
+}
+
+::view-transition-old(cockpit) { display: none; }
+::view-transition-new(cockpit) { animation: none; }
+
+@keyframes crt-off {
+  0% { opacity: 1; transform: none; filter: none; }
+  60% { opacity: 1; transform: scale(1.02, 0.012); filter: brightness(3); }
+  100% { opacity: 0; transform: scale(0, 0.004); filter: brightness(4); }
+}
+
+@keyframes crt-on {
+  0% { opacity: 0; transform: scale(0.2, 0.004); filter: brightness(4); }
+  35% { opacity: 1; transform: scale(1.02, 0.012); filter: brightness(3); }
+  70% { transform: scale(1, 1.01); filter: brightness(1.3); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+// ---- Movimiento reducido ------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fx__grain { animation: none; }
+  .glitch::before, .glitch::after { display: none; }
+  .reticle { display: none; }
+}
+
+// Pantallas mínimas (relojes): sin capas decorativas.
+@media (max-width: 280px), (max-width: 420px) and (max-height: 420px) {
+  .fx__scan, .fx__vignette { display: none; }
+  .glitch::before, .glitch::after { display: none; }
+}
+
+@media print {
+  .fx, .hud-frame, .reticle, .boot { display: none !important; }
+}

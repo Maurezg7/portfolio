@@ -1,0 +1,68 @@
+---
+import Icon from "./Icon.astro";
+import ProjectImage from "./ProjectImage.astro";
+import type { Project } from "../data/projects";
+import "../assets/styles/scss/cards.scss";
+
+interface Props {
+  project: Project;
+  index: number;
+  sizes: string;
+  variant?: "default" | "wide" | "feature";
+  text?: string;
+  textKey?: string;
+  label?: string;
+  labelKey?: string;
+  priority?: boolean;
+  headingLevel?: "h2" | "h3";
+}
+
+const { project, index, sizes, variant = "default", text, textKey, label, labelKey, priority = false, headingLevel = "h3" } = Astro.props;
+const detail = `/portfolio/projects/${project.id}/`;
+const serial = `PRJ-${String(index).padStart(2, "0")}`;
+const external = project.cardLink === "repo" ? project.repoUrl : project.siteUrl;
+const Heading = headingLevel;
+const badgeKey = labelKey ?? `project.${project.key}.badge`;
+---
+
+<article class:list={["mcard", `mcard--${variant}`]} data-tone={project.tone} data-tilt="5" data-reveal>
+  <span class="mcard__plate" aria-hidden="true"><span class="screws"></span></span>
+  <p class="mcard__strip">
+    <Icon name={project.badgeIcon} />
+    <span data-i18n={badgeKey}>{label ?? project.badge}</span>
+    <span class="mcard__serial" aria-hidden="true">{serial}</span>
+  </p>
+  <div class="mcard__media">
+    <ProjectImage file={project.image} alt={`Captura de ${project.title}`} sizes={sizes} priority={priority} />
+    <span class="brackets" aria-hidden="true"></span>
+    <span class="mcard__scan" aria-hidden="true"></span>
+  </div>
+  <div class="mcard__body">
+    <Heading class="mcard__title"><a href={detail}>{project.title}</a></Heading>
+    {text && <p class="mcard__text" data-i18n={textKey}>{text}</p>}
+    <ul class="mcard__stack" aria-label="Tecnologías" data-i18n-aria="projects.stack">
+      {project.cardStack.map((tech) => <li class="chip">{tech}</li>)}
+    </ul>
+    <div class="mcard__foot">
+      <span class="mcard__date">
+        <Icon name="calendar" />
+        <span data-i18n={project.dateKey ? `project.${project.key}.date` : undefined}>{project.date}</span>
+      </span>
+      <div class="mcard__actions">
+        <a class="btn btn--ghost btn--sm" href={detail}>
+          <Icon name="eye" /><span data-i18n="projects.details">VER DETALLES</span><span class="sr-only"> · {project.title}</span>
+        </a>
+        {external && (
+          <a class="btn btn--primary btn--sm" href={external} target="_blank" rel="noopener noreferrer">
+            <Icon name={project.cardLink === "repo" ? "github" : "globe"} />
+            <span data-i18n={project.cardLink === "repo" ? "projects.repo" : "projects.site"}>
+              {project.cardLink === "repo" ? "REPOSITORIO" : "SITIO WEB"}
+            </span>
+            <span class="sr-only"> · {project.title}</span>
+            <Icon name="external" />
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</article>

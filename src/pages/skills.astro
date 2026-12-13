@@ -1,39 +1,71 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import type { IconName } from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
 import "../assets/styles/scss/skills.scss";
 
-const lang = "/portfolio/image/languages/";
-const learning = (name: string, file: string) => ({ name, icon: lang + file, status: "learning" });
+type Status = "learning" | "next";
+interface Skill { name: string; icon: string; status?: Status; key?: string; level?: "native" | "b1"; wide?: boolean }
+interface Group { title: string; key: string; icon: IconName; code: string; skills: Skill[] }
 
-const next = (name: string, file: string) => ({ name, icon: lang + file, status: "next" });
+const dir = "/portfolio/image/languages/";
+const known = (name: string, file: string, wide = false): Skill => ({ name, icon: dir + file, wide });
+const learning = (name: string, file: string): Skill => ({ name, icon: dir + file, status: "learning" });
+const next = (name: string, file: string): Skill => ({ name, icon: dir + file, status: "next" });
 
-const groups = [
+const groups: Group[] = [
   {
     title: "BACKEND · JAVA",
     key: "skills.backend",
+    icon: "server",
+    code: "BAY-J",
     skills: [
-      { name: "Java", icon: lang + "java.svg" },
-      { name: "Spring Boot", icon: lang + "springboot.svg" },
-      { name: "Spring Security", icon: lang + "springsecurity.svg" },
-      { name: "Spring Data JPA", icon: lang + "springdata.svg" },
-      { name: "PostgreSQL", icon: lang + "postgresql.svg" },
-      { name: "Docker", icon: lang + "docker.svg" },
-      { name: "Git", icon: lang + "git.svg" },
+      known("Java", "java.svg"),
+      known("Spring Boot", "springboot.svg"),
+      known("Spring Security", "springsecurity.svg"),
+      known("Spring Data JPA", "springdata.svg"),
+      known("PostgreSQL", "postgresql.svg"),
+      known("Docker", "docker.svg"),
+      known("Git", "git.svg"),
+    ],
+  },
+  {
+    title: "BACKEND · GO",
+    key: "skills.go",
+    icon: "bolt",
+    code: "BAY-G",
+    skills: [
+      known("Go", "go.svg", true),
+      known("Gin", "gin.svg"),
+      known("Echo", "echo.svg", true),
+      known("Fiber", "fiber.svg", true),
+      known("Chi", "chi.svg", true),
+      known("Gorilla Mux", "gorilla.webp"),
+      known("Beego", "beego.webp"),
+      known("GORM", "gorm.webp"),
+      known("gRPC", "grpc.svg", true),
     ],
   },
   {
     title: "FRONTEND",
     key: "skills.frontend",
-    skills: [{ name: "React", icon: lang + "react.svg" }, learning("Next.js", "nextjs.svg")],
+    icon: "layout",
+    code: "BAY-F",
+    skills: [known("React", "react.svg"), learning("Next.js", "nextjs.svg")],
   },
   {
     title: "PROGRAMACIÓN DE SISTEMAS",
     key: "skills.systems",
-    skills: [{ name: "C", icon: lang + "c.svg" }],
+    icon: "cpu",
+    code: "BAY-S",
+    skills: [known("C", "c.svg"), known("C++", "cplusplus.svg")],
   },
   {
     title: "JAVA · APRENDIENDO",
     key: "skills.javalearning",
+    icon: "book",
+    code: "LAB-J",
     skills: [
       learning("JUnit", "junit5.svg"),
       learning("Mockito", "mockito.webp"),
@@ -47,11 +79,15 @@ const groups = [
   {
     title: "JAVA · PRÓXIMO",
     key: "skills.next",
+    icon: "clock",
+    code: "QUEUE",
     skills: [next("Quarkus", "quarkus.svg"), next("Micronaut", "micronaut.webp")],
   },
   {
     title: "RUST · APRENDIENDO",
     key: "skills.learning",
+    icon: "hexagon",
+    code: "LAB-R",
     skills: [
       learning("Rust", "rust.svg"),
       learning("Tokio", "tokio.svg"),
@@ -65,95 +101,162 @@ const groups = [
   {
     title: "MATEMÁTICA",
     key: "skills.math",
+    icon: "sigma",
+    code: "CALC",
     skills: [
-      { name: "Álgebra", icon: lang + "algebra.svg", key: "skills.name.algebra" },
-      { name: "Análisis Matemático", icon: lang + "calculus.svg", key: "skills.name.calculus" },
+      { name: "Álgebra", icon: dir + "algebra.svg", key: "skills.name.algebra" },
+      { name: "Análisis Matemático", icon: dir + "calculus.svg", key: "skills.name.calculus" },
     ],
   },
   {
     title: "IDIOMAS",
     key: "skills.languages",
+    icon: "translate",
+    code: "LANG",
     skills: [
-      { name: "Español", icon: lang + "lang-es.svg", key: "skills.name.spanish", level: "native" },
-      { name: "Inglés", icon: lang + "lang-en.svg", key: "skills.name.english", level: "b1" },
+      { name: "Español", icon: dir + "lang-es.svg", key: "skills.name.spanish", level: "native" },
+      { name: "Inglés", icon: dir + "lang-en.svg", key: "skills.name.english", level: "b1" },
     ],
   },
   {
     title: "VIDEOJUEGOS",
     key: "skills.games",
-    skills: [
-      { name: "Unity", icon: lang + "unity.svg" },
-      { name: "Godot", icon: lang + "godotengine.svg" },
-    ],
+    icon: "gamepad",
+    code: "GAME",
+    skills: [known("Unity", "unity.svg"), known("Godot", "godotengine.svg")],
   },
-] as { title: string; key: string; skills: { name: string; icon: string; status?: string; key?: string; level?: string }[] }[];
-const total = groups.reduce((n, g) => n + g.skills.length, 0);
+];
+
+const all = groups.flatMap((g) => g.skills);
+const total = all.length;
+const learningCount = all.filter((s) => s.status === "learning").length;
+const statusLabel = { learning: "APRENDIENDO", next: "PRÓXIMO" } as const;
 ---
 
-<Layout title="Mauro Gomez - Habilidades">
-  <div id="container">
-    <div id="sections_container">
-      <header class="skills_head">
-        <span class="skills_label">Portfolio / 03</span>
-        <h1 data-i18n="skills.label">Habilidades</h1>
-        <div class="skills_stats">
-          <span><b>{total}</b> <i data-i18n="skills.stat.tech">tecnologías</i></span>
-          <span><b>{groups.length}</b> <i data-i18n="skills.stat.areas">áreas</i></span>
+<Layout
+  title="Mauro Gomez - Habilidades"
+  description="Habilidades de Mauro Gomez: Java, Spring Boot, React, Go con Gin, Echo, Fiber, Chi, GORM y gRPC, C y C++. Aprendiendo Rust."
+>
+  <div class="page skills shell">
+    <SectionHead
+      level="h1"
+      idx="03"
+      icon="cpu"
+      kicker="Arsenal"
+      kickerKey="skills.kicker"
+      code="LOADOUT · FULL"
+      title="Habilidades"
+      titleKey="skills.label"
+      lead="Lo que uso todos los días, lo que estoy aprendiendo y lo que viene después."
+      leadKey="skills.lead"
+    >
+      <dl slot="aside" class="skills__stats" data-activate>
+        <div>
+          <dt data-i18n="skills.stat.tech">tecnologías</dt>
+          <dd><span class="lcd" data-ghost="88" data-count={total}>{total}</span></dd>
         </div>
-      </header>
+        <div>
+          <dt data-i18n="skills.stat.areas">áreas</dt>
+          <dd><span class="lcd" data-ghost="88" data-count={groups.length}>{groups.length}</span></dd>
+        </div>
+        <div>
+          <dt data-i18n="skills.stat.learning">aprendiendo</dt>
+          <dd><span class="lcd lcd--orange" data-ghost="88" data-count={learningCount}>{learningCount}</span></dd>
+        </div>
+      </dl>
+    </SectionHead>
 
+    <div class="skills__bar" data-reveal>
       <div class="filters" role="group" aria-label="Filtrar por área" data-i18n-aria="skills.filters">
-        <button type="button" class="chip is-on" aria-pressed="true" data-filter="all" data-i18n="skills.all">TODO</button>
-        {groups.map((g) => <button type="button" class="chip" aria-pressed="false" data-filter={g.key} data-i18n={g.key}>{g.title}</button>)}
+        <button type="button" class="filter is-on" aria-pressed="true" data-filter="all">
+          <Icon name="grid" /><span data-i18n="skills.all">TODO</span><b>{total}</b>
+        </button>
+        {groups.map((g) => (
+          <button type="button" class="filter" aria-pressed="false" data-filter={g.key}>
+            <Icon name={g.icon} /><span data-i18n={g.key}>{g.title}</span><b>{g.skills.length}</b>
+          </button>
+        ))}
       </div>
+      <ul class="legend" role="list" aria-label="Estados" data-i18n-aria="skills.legend">
+        <li><i class="led led--still"></i><span data-i18n="home.loadout.equipped">EQUIPADO</span></li>
+        <li><i class="led led--orange"></i><span data-i18n="skills.tag.learning">APRENDIENDO</span></li>
+        <li><i class="led led--still led--off"></i><span data-i18n="skills.tag.next">PRÓXIMO</span></li>
+      </ul>
+    </div>
 
-      <div class="groups">
-        {
-          groups.map((group, index) => (
-            <section class="group" data-group={group.key}>
-              <div class="group_title">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h2 data-i18n={group.key}>
-                  {group.title}
-                </h2>
-              </div>
-              <ul class="skill_grid">
-                {group.skills.map((skill) => (
-                  <li class="skill_card">
-                    <div class="cont_icon">
-                      <img src={skill.icon} alt="" width="40" height="40" loading="lazy" decoding="async" />
-                    </div>
-                    <span class="skill_name" data-i18n={skill.key}>{skill.name}</span>
-                    {skill.status && <em class={`tag tag--${skill.status}`} data-i18n={`skills.tag.${skill.status}`}>{skill.status === "learning" ? "APRENDIENDO" : "PRÓXIMO"}</em>}
-                    {skill.level && <em class="tag tag--level" data-i18n={`skills.level.${skill.level}`}>{skill.level === "native" ? "NATIVO" : "B1"}</em>}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))
-        }
-      </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <div class="bays">
+      {groups.map((group, index) => (
+        <section
+          class:list={["bay", "plate", { "bay--wide": group.skills.length >= 7 && group.skills.length < 9, "bay--full": group.skills.length >= 9 }]}
+          data-group={group.key}
+          aria-labelledby={`bay-${index}`}
+          data-reveal
+        >
+          <header class="bay__head">
+            <span class="bay__icon" aria-hidden="true"><Icon name={group.icon} /></span>
+            <h2 class="bay__title" id={`bay-${index}`} data-i18n={group.key}>{group.title}</h2>
+            <span class="bay__meta" aria-hidden="true">
+              <span>{group.code}</span><b>{String(index + 1).padStart(2, "0")}</b>
+            </span>
+          </header>
+          <ul class="bay__grid" role="list" style={`--n:${group.skills.length}`}>
+            {group.skills.map((skill) => (
+              <li class="module" data-status={skill.status ?? "known"}>
+                <i class:list={["led", "module__led", { "led--orange": skill.status === "learning", "led--still": skill.status !== "learning", "led--off": skill.status === "next" }]} aria-hidden="true"></i>
+                <span class="module__socket">
+                  <img class:list={[{ "is-wide": skill.wide }]} src={skill.icon} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                </span>
+                <span class="module__name" data-i18n={skill.key}>{skill.name}</span>
+                {skill.status && (
+                  <span class:list={["tag", { "tag--next": skill.status === "next" }]}>
+                    <Icon name={skill.status === "learning" ? "book" : "clock"} />
+                    <span data-i18n={`skills.tag.${skill.status}`}>{statusLabel[skill.status]}</span>
+                  </span>
+                )}
+                {skill.level && (
+                  <span class="tag tag--level">
+                    <Icon name="translate" />
+                    <span data-i18n={`skills.level.${skill.level}`}>{skill.level === "native" ? "NATIVO" : "B1"}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </div>
 </Layout>
 
 <script>
-  const bindFilters = () => {
-    const chips = document.querySelectorAll<HTMLButtonElement>(".chip");
-    const groups = document.querySelectorAll<HTMLElement>(".group");
-    chips.forEach((chip) => {
-      if (chip.dataset.bound) return;
-      chip.dataset.bound = "1";
-      chip.addEventListener("click", () => {
-        chips.forEach((c) => {
-          c.classList.toggle("is-on", c === chip);
-          c.setAttribute("aria-pressed", String(c === chip));
-        });
-        const f = chip.dataset.filter;
-        groups.forEach((g) => (g.hidden = f !== "all" && g.dataset.group !== f));
+  // Filtro por área con delegación (una sola vez, sobrevive a la navegación del ClientRouter).
+  let bound = false;
+
+  if (!bound) {
+    bound = true;
+    document.addEventListener("click", (event) => {
+      const chip = (event.target as Element | null)?.closest<HTMLButtonElement>(".filters [data-filter]");
+      if (!chip) return;
+      const chips = document.querySelectorAll<HTMLButtonElement>(".filters [data-filter]");
+      chips.forEach((c) => {
+        c.classList.toggle("is-on", c === chip);
+        c.setAttribute("aria-pressed", String(c === chip));
       });
+      const f = chip.dataset.filter;
+      document.querySelector(".bays")?.classList.toggle("is-filtered", f !== "all");
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>(".bay").forEach((bay) => {
+        const hide = f !== "all" && bay.dataset.group !== f;
+        bay.hidden = hide;
+        if (!hide) {
+          shown += bay.querySelectorAll(".module").length;
+          bay.classList.add("is-in");
+        }
+      });
+      const status = document.querySelector<HTMLElement>("[data-filter-status]");
+      if (status) status.textContent = `${chip.querySelector("span")?.textContent ?? ""}: ${shown}`;
     });
-  };
-  document.addEventListener("astro:page-load", bindFilters);
-  bindFilters();
+  }
 </script>

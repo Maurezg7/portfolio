@@ -1,137 +1,233 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import type { IconName } from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
 import "../assets/styles/scss/contact.scss";
+
+const email = "mauroleonelg7@gmail.com";
+const socials: { name: string; handle: string; href: string; icon: IconName }[] = [
+  { name: "LinkedIn", handle: "/in/maurezg7", href: "https://www.linkedin.com/in/maurezg7/", icon: "linkedin" },
+  { name: "GitHub", handle: "@Maurezg7", href: "https://github.com/Maurezg7", icon: "github" },
+  { name: "X", handle: "@Maurezg7", href: "https://x.com/Maurezg7", icon: "x" },
+  { name: "Instagram", handle: "@isdeiko", href: "https://www.instagram.com/isdeiko/", icon: "instagram" },
+];
 ---
 
-<Layout title="Mauro Gomez - Contactame">
-  <div id="contact_container">
+<Layout
+  title="Mauro Gomez - Contacto"
+  description="Contactá a Mauro Gomez, desarrollador full stack: correo, LinkedIn, GitHub y CV en PDF en español e inglés."
+>
+  <div class="page comms-page shell">
+    <div class="comms-grid">
+      <div class="comms-info">
+        <SectionHead
+          level="h1"
+          idx="05"
+          icon="radar"
+          kicker="Contacto"
+          kickerKey="contact.kicker"
+          code="CH-07 · OPEN"
+          title="HABLE"
+          titleKey="contact.title1"
+          accent="MOS"
+          accentKey="contact.title2"
+          tight
+          lead="¿Tenés un proyecto en mente o querés charlar sobre una oportunidad? Estoy disponible."
+          leadKey="contact.line"
+        />
 
-    <div class="contact_info">
-      <span class="contact_tag" data-i18n="contact.tag">CONTACTO_</span>
-      <h1>HABLE<span class="accent">MOS</span></h1>
+        <p class="comms-status" data-reveal>
+          <i class="led"></i><span data-i18n="contact.ready">DISPONIBLE PARA TRABAJAR</span>
+        </p>
 
-      <p class="contact_tagline" data-i18n="contact.line">
-        ¿Tenés un proyecto en mente o querés charlar sobre una oportunidad?
-        Estoy disponible.
-      </p>
+        <div class="direct plate" data-reveal>
+          <span class="direct__icon" aria-hidden="true"><Icon name="mail" /></span>
+          <div class="direct__body">
+            <span class="direct__label" data-i18n="contact.direct">CORREO DIRECTO</span>
+            <a class="direct__mail" href={`mailto:${email}`}>mauroleonelg7<wbr />@gmail.com</a>
+          </div>
+          <button type="button" class="btn btn--ghost btn--icon direct__copy" data-copy={email} aria-label="Copiar correo" data-i18n-aria="contact.copy">
+            <Icon name="copy" class="direct__ico-copy" />
+            <Icon name="check" class="direct__ico-done" />
+          </button>
+          <span class="direct__toast" data-copy-status data-done="Copiado" data-done-key="contact.copied" role="status" aria-live="polite"></span>
+        </div>
 
-      <div class="contact_links">
-        <a href="mailto:mauroleonelg7@gmail.com" class="contact_email">
-          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
-          </svg>
-          mauroleonelg7@gmail.com
+        <ul class="channels" role="list" aria-label="Redes" data-i18n-aria="contact.socials">
+          {socials.map((s, i) => (
+            <li data-reveal style={`--d:${i * 70}ms`}>
+              <a class="channel" href={s.href} target="_blank" rel="noopener noreferrer">
+                <span class="channel__icon" aria-hidden="true"><Icon name={s.icon} /></span>
+                <span class="channel__name">{s.name}</span>
+                <span class="channel__handle">{s.handle}</span>
+                <Icon name="arrow-up-right" class="channel__go" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          class="cvcard"
+          href="/portfolio/docs/Mauro_Gomez_CV_Java_ES.pdf"
+          data-href-es="/portfolio/docs/Mauro_Gomez_CV_Java_ES.pdf"
+          data-href-en="/portfolio/docs/Mauro_Gomez_CV_Java_EN.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-reveal
+        >
+          <span class="cvcard__icon" aria-hidden="true"><Icon name="file" /></span>
+          <span class="cvcard__body">
+            <strong data-i18n="cv.title">DESCARGAR CV</strong>
+            <span><span data-i18n="cv.java">Java + React</span> · <span data-i18n="cv.hint">PDF · Español e inglés</span></span>
+          </span>
+          <Icon name="download" class="cvcard__go" />
         </a>
-        <button type="button" class="copy_btn" id="copy_email" aria-label="Copy email">⧉</button>
-
-        <div class="contact_socials">
-          <a href="https://www.linkedin.com/in/maurezg7/" target="_blank" rel="noopener noreferrer" class="social_btn">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com/Maurezg7" target="_blank" rel="noopener noreferrer" class="social_btn">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-            </svg>
-            GitHub
-          </a>
-          <a href="https://x.com/Maurezg7" target="_blank" rel="noopener noreferrer" class="social_btn">
-            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-              <path d="M 11 4 C 7.134 4 4 7.134 4 11 L 4 39 C 4 42.866 7.134 46 11 46 L 39 46 C 42.866 46 46 42.866 46 39 L 46 11 C 46 7.134 42.866 4 39 4 L 11 4 z M 13.085938 13 L 21.023438 13 L 26.660156 21.009766 L 33.5 13 L 36 13 L 27.789062 22.613281 L 37.914062 37 L 29.978516 37 L 23.4375 27.707031 L 15.5 37 L 13 37 L 22.308594 26.103516 L 13.085938 13 z M 16.914062 15 L 31.021484 35 L 34.085938 35 L 19.978516 15 L 16.914062 15 z"/>
-            </svg>
-            X
-          </a>
-          <a href="https://www.instagram.com/isdeiko/" target="_blank" rel="noopener noreferrer" class="social_btn">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.844.046 1.097.046 3.231s-.007 2.387-.046 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.844-.046-1.097-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
-            </svg>
-            Instagram
-          </a>
-        </div>
       </div>
 
-      <div class="contact_cv">
-        <span class="cv_label" data-i18n="cv.title">DESCARGAR CV</span>
-        <div class="cv_buttons">
-          <a
-            class="cv_btn"
-            href="/portfolio/docs/Mauro_Gomez_CV_Java_ES.pdf"
-            data-href-es="/portfolio/docs/Mauro_Gomez_CV_Java_ES.pdf"
-            data-href-en="/portfolio/docs/Mauro_Gomez_CV_Java_EN.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
-              <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
-            </svg>
-            <span data-i18n="cv.java">Java + React</span>
-          </a>
-        </div>
-        <span class="cv_hint" data-i18n="cv.hint">PDF · Español e inglés</span>
-      </div>
+      <form class="comms plate" action="https://formspree.io/f/xeelygyy" method="POST" autocomplete="on" data-reveal data-comms>
+        <span class="screws" aria-hidden="true"></span>
+        <header class="comms__head">
+          <p class="comms__title"><Icon name="message" /><span data-i18n="contact.form.title">Enviar mensaje</span></p>
+          <p class="comms__ch" aria-hidden="true"><i class="led led--orange"></i>TX · CH-07</p>
+        </header>
 
-      <div class="contact_deco">
-        <span>01</span>
-        <div class="deco_line"></div>
-        <span data-i18n="contact.ready">DISPONIBLE PARA TRABAJAR</span>
-      </div>
-    </div>
+        <canvas class="comms__wave" data-wave aria-hidden="true"></canvas>
 
-    <div class="contact_form_wrapper">
-      <form action="https://formspree.io/f/xeelygyy" method="POST" autocomplete="on">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp_field" />
-        <div class="form_group">
-          <label for="email" data-i18n="contact.email">TU_CORREO</label>
-          <input id="email" type="email" name="email" maxlength="120" autocomplete="email" placeholder="hola@ejemplo.com" data-i18n-placeholder="contact.emailPh" required />
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
+
+        <div class="field">
+          <label for="email"><Icon name="mail" /><span data-i18n="contact.email">TU_CORREO</span></label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            maxlength="120"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="hola@ejemplo.com"
+            data-i18n-placeholder="contact.emailPh"
+            required
+          />
         </div>
-        <div class="form_group">
-          <label for="message" data-i18n="contact.message">MENSAJE</label>
-          <textarea id="message" name="message" minlength="10" maxlength="2000" placeholder="Contame tu idea..." data-i18n-placeholder="contact.messagePh" required></textarea>
+
+        <div class="field">
+          <label for="message"><Icon name="file" /><span data-i18n="contact.message">MENSAJE</span></label>
+          <textarea
+            id="message"
+            name="message"
+            minlength="10"
+            maxlength="2000"
+            rows="7"
+            placeholder="Contame tu idea..."
+            data-i18n-placeholder="contact.messagePh"
+            aria-describedby="message-hint"
+            required
+          ></textarea>
+          <p class="field__meta">
+            <span id="message-hint" data-i18n="contact.min">Mínimo 10 caracteres.</span>
+            <span class="field__count" aria-hidden="true"><b data-char-count>0</b> / 2000</span>
+          </p>
         </div>
-        <button type="submit">
-          <span data-i18n="contact.send">ENVIAR MENSAJE</span>
-          <svg viewBox="0 0 16 16">
-            <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
-          </svg>
-        </button>
+
+        <div class="comms__foot">
+          <button type="submit" class="btn btn--warn">
+            <Icon name="send" /><span data-i18n="contact.send">ENVIAR MENSAJE</span>
+          </button>
+          <p class="comms__via"><Icon name="lock" /><span data-i18n="contact.via">Se envía con Formspree.</span></p>
+        </div>
       </form>
     </div>
-
   </div>
 </Layout>
 
 <script>
-  const bindCopy = () => {
-    const btn = document.getElementById("copy_email");
-    if (!btn || btn.dataset.bound) return;
-    btn.dataset.bound = "1";
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText("mauroleonelg7@gmail.com");
-        btn.textContent = "✓";
-        btn.classList.add("is-done");
-        setTimeout(() => { btn.textContent = "⧉"; btn.classList.remove("is-done"); }, 1800);
-      } catch {}
-    });
-  };
-  document.addEventListener("astro:page-load", bindCopy);
-  bindCopy();
-</script>
+  // Contador de caracteres y onda de transmisión que reacciona al tipeo.
+  // Delegado y registrado una sola vez; el dibujo se pausa cuando no hay actividad.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let energy = 0;
+  let phase = 0;
+  let frame = 0;
+  let canvas: HTMLCanvasElement | null = null;
 
-<style>
-  /* El reset vive en Layout.astro con is:global. Repetirlo acá lo vuelve
-     scopeado ([data-astro-cid-*], especificidad 0-1-0), lo que empata con
-     cualquier selector de clase y le gana por orden de aparición: eso anulaba
-     el padding de .social_btn, .contact_email y los overrides responsive. */
-  html, body {
-    background-color: #0a0a0a;
-    color: white;
-    overflow-x: hidden;
-    margin: 0%;
-    padding: 0%;
-    box-sizing: border-box;
-  }
-</style>
+  const draw = () => {
+    frame = 0;
+    if (!canvas?.isConnected) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    // Rejilla del osciloscopio.
+    ctx.strokeStyle = "rgba(170, 255, 150, 0.08)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 24) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h); }
+    for (let y = 0; y <= h; y += 12) { ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); }
+    ctx.stroke();
+
+    const mid = h / 2;
+    const amp = (h * 0.08) + energy * h * 0.36;
+    const lines: [string, number, number][] = [
+      ["rgba(255, 154, 61, 0.95)", 1, 0],
+      ["rgba(125, 255, 90, 0.55)", 0.6, 1.7],
+    ];
+    for (const [color, scale, offset] of lines) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = scale === 1 ? 2 : 1.25;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = scale === 1 ? 8 : 0;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 3) {
+        const t = x / w;
+        const env = Math.sin(Math.PI * t);
+        const y = mid + Math.sin(t * 22 + phase + offset) * amp * scale * env + Math.sin(t * 61 - phase * 1.7) * amp * 0.25 * env;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+
+    phase += 0.09 + energy * 0.25;
+    energy *= 0.95;
+    if (!reduce.matches && energy > 0.01) frame = requestAnimationFrame(draw);
+  };
+
+  const kick = (amount: number) => {
+    canvas = document.querySelector<HTMLCanvasElement>("[data-wave]");
+    if (!canvas) return;
+    energy = Math.min(1, energy + amount);
+    if (!frame) frame = requestAnimationFrame(draw);
+  };
+
+  const updateCount = (field: HTMLTextAreaElement) => {
+    const out = document.querySelector<HTMLElement>("[data-char-count]");
+    if (out) out.textContent = String(field.value.length);
+  };
+
+  document.addEventListener("input", (event) => {
+    const field = event.target as HTMLElement | null;
+    if (!field?.closest("[data-comms]")) return;
+    if (field instanceof HTMLTextAreaElement) updateCount(field);
+    kick(0.22);
+  });
+
+  const init = () => {
+    if (!document.querySelector("[data-comms]")) return;
+    const area = document.querySelector<HTMLTextAreaElement>("#message");
+    if (area) updateCount(area);
+    kick(0.5);
+  };
+
+  init();
+  document.addEventListener("astro:page-load", init);
+  addEventListener("resize", () => kick(0), { passive: true });
+</script>

@@ -1,516 +1,104 @@
 ---
-import ProjectImage from "../components/ProjectImage.astro";
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { awardCount, projects } from "../data/projects";
 import "../assets/styles/scss/projects.scss";
+
+// El número de serie de cada tarjeta sale de su lugar en la lista completa.
+const serial = (id: string) => projects.findIndex((p) => p.id === id) + 1;
+const work = projects.filter((p) => p.group === "work");
+const argspace = projects.filter((p) => p.group === "argspace");
+const rest = projects.filter((p) => !p.group);
+// Lo que sobra en la última fila según cuántas columnas haya: la hoja de estilos
+// estira esas tarjetas para que la grilla no termine con un hueco.
+const rem = (cols: number) => rest.length % cols;
 ---
 
-<Layout title="Mauro Gomez - Proyectos">
-  <div id="container">
-    <header class="project-heading">
-      <p>Portfolio / 02</p>
-      <h1 data-i18n="projects.kicker">Proyectos</h1>
-    </header>
-    <ul class="project_container">
-      <li class="hack_group hack_group--work">
-        <div class="hack_group_head">
-          <h2 data-i18n="projects.group.work">EXPERIENCIA LABORAL</h2>
-          <p data-i18n="projects.group.work.sub">No Country · simulación laboral · equipo ágil · octubre 2026</p>
+<Layout
+  title="Mauro Gomez - Proyectos"
+  description="Proyectos de Mauro Gomez: experiencia laboral en No Country, hackathons premiados y apps desplegadas con Java, Spring Boot, React, Rust y más."
+>
+  <div class="page ops shell">
+    <SectionHead
+      level="h1"
+      idx="04"
+      icon="folder"
+      kicker="Registro de misiones"
+      kickerKey="home.feat.kicker"
+      code="PRJ-ALL"
+      title="Proyectos"
+      titleKey="projects.kicker"
+      lead="Hackathons, experiencia laboral y proyectos personales: de la idea al despliegue."
+      leadKey="projects.lead"
+    >
+      <dl slot="aside" class="ops__stats" data-activate>
+        <div>
+          <dt data-i18n="projects.stat.total">misiones</dt>
+          <dd><span class="lcd" data-ghost="88" data-count={projects.length} data-pad="2">{String(projects.length).padStart(2, "0")}</span></dd>
         </div>
-        <ul class="hack_group_list">
-          <li class="item_project item_project--work">
-            <div class="award_badge"><span data-i18n="project.meetflow.badge">EXPERIENCIA LABORAL · NO COUNTRY</span></div>
-            <div class="container_img">
-              <ProjectImage file="MeetFlow" sizes="(max-width: 799px) 87vw, (max-width: 1200px) 43vw, 580px" priority />
-            </div>
-            <div class="info_project">
-              <h3>MEETFLOW</h3>
-              <ul>
-                <li>Next.js</li>
-                <li>Tailwind</li>
-                <li>Express</li>
-                <li>Prisma</li>
-                <li>PostgreSQL</li>
-                <li>GetStream</li>
-              </ul>
-              <div class="section_url">
-                <span data-i18n="project.meetflow.date">OCTUBRE_2026</span>
-                <div class="btn_group">
-                  <a href="/portfolio/projects/meetflow" class="btn_details">
-                    <span data-i18n="projects.details">VER DETALLES</span>
-                    <svg viewBox="0 0 16 16">
-                      <path
-                        fill-rule="evenodd"
-                        d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                      ></path>
-                    </svg>
-                  </a>
-                  <a
-                    href="https://web-ruddy-mu-22.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span data-i18n="projects.site">SITIO WEB</span>
-                    <svg viewBox="0 0 16 16">
-                      <path
-                        fill-rule="evenodd"
-                        d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                      ></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </li>
-      <li class="hack_group">
-        <div class="hack_group_head">
-          <h2>HACKATHON ARGENTINA SPACE 2026</h2>
-          <p data-i18n="projects.group.argspace">Mi última hackathon · 2 proyectos · 🏆 1.er puesto en el Desafío Fútbol</p>
+        <div>
+          <dt data-i18n="projects.stat.awards">premios</dt>
+          <dd><span class="lcd lcd--orange" data-ghost="88" data-count={awardCount} data-pad="2">{String(awardCount).padStart(2, "0")}</span></dd>
         </div>
-        <ul class="hack_group_list">
-          <li class="item_project item_project--award">
-            <div class="award_badge"><span data-i18n="project.achique.badge">🏆 1ER PUESTO — DESAFÍO FÚTBOL</span></div>
-            <div class="container_img">
-              <ProjectImage file="Achique" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 590px" />
-            </div>
-            <div class="info_project">
-              <h3>ACHIQUE</h3>
-              <ul>
-                <li>Python</li>
-                <li>Biblioteca estándar</li>
-                <li>HMAC</li>
-                <li>SHA-256</li>
-                <li>Docker</li>
-              </ul>
-              <div class="section_url">
-                <span data-i18n="project.achique.date">NOVIEMBRE_2026</span>
-                <div class="btn_group">
-                  <a href="/portfolio/projects/achique" class="btn_details">
-                    <span data-i18n="projects.details">VER DETALLES</span>
-                    <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-                  </a>
-                  <a href="https://achique-g8j6.onrender.com" target="_blank" rel="noopener noreferrer">
-                    <span data-i18n="projects.site">SITIO WEB</span>
-                    <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="item_project">
-            <div class="award_badge"><span data-i18n="project.trasluz.badge">TRACK AVALANCHE</span></div>
-            <div class="container_img">
-              <ProjectImage file="Trasluz" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 590px" />
-            </div>
-            <div class="info_project">
-              <h3>TRASLUZ</h3>
-              <ul>
-                <li>Solidity</li>
-                <li>React</li>
-                <li>Vite</li>
-                <li>Tailwind</li>
-                <li>wagmi</li>
-                <li>Avalanche eERC</li>
-              </ul>
-              <div class="section_url">
-                <span data-i18n="project.trasluz.date">NOVIEMBRE_2026</span>
-                <div class="btn_group">
-                  <a href="/portfolio/projects/trasluz" class="btn_details">
-                    <span data-i18n="projects.details">VER DETALLES</span>
-                    <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-                  </a>
-                  <a href="https://trasluz-2av.pages.dev" target="_blank" rel="noopener noreferrer">
-                    <span data-i18n="projects.site">SITIO WEB</span>
-                    <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </li>
-      <li class="item_project">
-        <div class="award_badge"><span data-i18n="project.tein.badge">APP NATIVA · RUST</span></div>
-        <div class="container_img">
-          <ProjectImage file="Tein" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 590px" />
+      </dl>
+    </SectionHead>
+
+    <section class="ops__group" aria-labelledby="g-work">
+      <header class="ops__head" data-reveal>
+        <span class="ops__icon" aria-hidden="true"><Icon name="briefcase" /></span>
+        <div>
+          <h2 id="g-work" class="ops__title" data-i18n="projects.group.work">EXPERIENCIA LABORAL</h2>
+          <p class="ops__sub" data-i18n="projects.group.work.sub">No Country · simulación laboral · equipo ágil · octubre 2026</p>
         </div>
-        <div class="info_project">
-          <h3>TEIN</h3>
-          <ul>
-            <li>Rust</li>
-            <li>Slint</li>
-            <li>Rodio</li>
-            <li>Lofty</li>
-            <li>Android</li>
-            <li>Desktop</li>
-          </ul>
-          <div class="section_url">
-            <span data-i18n="project.tein.date">DICIEMBRE_2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/tein" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-              </a>
-              <a href="https://maurezg7.github.io/Tein/" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-              </a>
-            </div>
-          </div>
+        <span class="ops__count" aria-hidden="true">{String(work.length).padStart(2, "0")}</span>
+      </header>
+      <div class="ops__grid ops__grid--solo">
+        {work.map((p) => (
+          <ProjectCard
+            project={p}
+            index={serial(p.id)}
+            variant="wide"
+            priority
+            sizes="(max-width: 899px) 92vw, 50vw"
+            text="App de videollamadas con sala de espera y anfitriones, hecha en equipo ágil en No Country."
+            textKey="home.feat.meet"
+          />
+        ))}
+      </div>
+    </section>
+
+    <section class="ops__group" aria-labelledby="g-argspace">
+      <header class="ops__head ops__head--award" data-reveal>
+        <span class="ops__icon" aria-hidden="true"><Icon name="trophy" /></span>
+        <div>
+          <h2 id="g-argspace" class="ops__title">HACKATHON ARGENTINA SPACE 2026</h2>
+          <p class="ops__sub" data-i18n="projects.group.argspace">Mi última hackathon · 2 proyectos · 1.er puesto en el Desafío Fútbol</p>
         </div>
-      </li>
-      <li class="item_project item_project--award">
-        <div class="award_badge"><span data-i18n="project.sem.badge">🏆 2DO PUESTO — HACKATHON PUNATECH</span></div>
-        <div class="container_img">
-          <ProjectImage file="SEM" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 590px" />
+        <span class="ops__count" aria-hidden="true">{String(argspace.length).padStart(2, "0")}</span>
+      </header>
+      <div class="ops__grid ops__grid--pair">
+        {argspace.map((p) => (
+          <ProjectCard project={p} index={serial(p.id)} variant="feature" sizes="(max-width: 767px) 92vw, 46vw" />
+        ))}
+      </div>
+    </section>
+
+    <section class="ops__group" aria-labelledby="g-rest">
+      <header class="ops__head" data-reveal>
+        <span class="ops__icon" aria-hidden="true"><Icon name="grid" /></span>
+        <div>
+          <h2 id="g-rest" class="ops__title" data-i18n="projects.group.more">MÁS MISIONES</h2>
+          <p class="ops__sub" data-i18n="projects.group.more.sub">Hackathons, apps nativas y proyectos personales</p>
         </div>
-        <div class="info_project">
-          <h3>SEM SALTA</h3>
-          <ul>
-            <li>NestJs</li>
-            <li>React</li>
-            <li>Vite</li>
-            <li>Tailwind</li>
-            <li>MercadoPago</li>
-            <li>PostgreSQL</li>
-          </ul>
-          <div class="section_url">
-            <span data-i18n="project.sem.date">MAYO_2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/sem-salta" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-              <a href="https://parki-pay.vercel.app/" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="item_project">
-        <div class="award_badge"><span data-i18n="project.dengue-centinela.badge">HACKATHON · SALUD PÚBLICA</span></div>
-        <div class="container_img">
-          <ProjectImage file="DengueCentinela" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 385px" />
-        </div>
-        <div class="info_project">
-          <h3>DENGUE CENTINELA</h3>
-          <ul>
-            <li>React</li>
-            <li>TanStack</li>
-            <li>Express</li>
-            <li>Prisma</li>
-            <li>PostgreSQL</li>
-            <li>Docker</li>
-          </ul>
-          <div class="section_url">
-            <span data-i18n="project.dengue-centinela.date">2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/dengue-centinela" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-              </a>
-              <a href="https://app.dengue-centinela.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="item_project">
-        <div class="award_badge"><span data-i18n="project.cazatalentos.badge">HACKATHON · MONAD</span></div>
-        <div class="container_img">
-          <ProjectImage file="Cazatalentos" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 385px" />
-        </div>
-        <div class="info_project">
-          <h3>CAZATALENTOS</h3>
-          <ul>
-            <li>Solidity</li>
-            <li>React</li>
-            <li>NestJS</li>
-            <li>Prisma</li>
-            <li>PostgreSQL</li>
-            <li>Monad</li>
-          </ul>
-          <div class="section_url">
-            <span data-i18n="project.cazatalentos.date">OCTUBRE_2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/cazatalentos" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-              </a>
-              <a href="https://cazatalentos.vercel.app/" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="item_project">
-        <div class="award_badge"><span data-i18n="project.estelares.badge">HACKATHON · ARGENTINA CHALLENGE</span></div>
-        <div class="container_img">
-          <ProjectImage file="Estelares" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 385px" />
-        </div>
-        <div class="info_project">
-          <h3>ESTELARES</h3>
-          <ul>
-            <li>React</li>
-            <li>Vite</li>
-            <li>Tailwind</li>
-            <li>Stellar</li>
-            <li>Freighter</li>
-            <li>Django</li>
-          </ul>
-          <div class="section_url">
-            <span data-i18n="project.estelares.date">SEPTIEMBRE_2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/estelares" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-              <a
-                href="https://frontend-estellares.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="item_project">
-        <div class="award_badge"><span data-i18n="project.invoice.badge">HACKATHON · ALEPH</span></div>
-        <div class="container_img">
-          <ProjectImage file="Invoice" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 385px" />
-        </div>
-        <div class="info_project">
-          <h3>INVOICE</h3>
-          <ul>
-            <li>React</li>
-            <li>Vite</li>
-            <li>TypeScript</li>
-            <li>Express</li>
-            <li>QVAC</li>
-          </ul>
-          <div class="section_url">
-            <span data-i18n="project.invoice.date">AGOSTO_2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/invoice" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-              <a
-                href="https://github.com/leitolml1/invoice"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="projects.repo">REPOSITORIO</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="item_project">
-        <div class="container_img">
-          <ProjectImage file="AgroCentinela" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 385px" />
-        </div>
-        <div class="info_project">
-          <h3>AGROCENTINELA</h3>
-          <ul>
-            <li>React</li>
-            <li>Vite</li>
-            <li>TypeScript</li>
-            <li>PWA</li>
-            <li>NestJs</li>
-            <li>AWS Lambda</li>
-            <li>DynamoDB</li>
-            <li>Zod</li>
-            <li>AWS SAM</li>
-          </ul>
-          <div class="section_url">
-            <span>2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/agrocentinela" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-              <a
-                href="https://agrocentinela.netlify.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="item_project">
-        <div class="container_img">
-          <ProjectImage file="CasperYield" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 385px" />
-        </div>
-        <div class="info_project">
-          <h3>YIELDVAULT</h3>
-          <ul>
-            <li>Rust</li>
-            <li>Odra Framework</li>
-            <li>Casper Network</li>
-            <li>Smart Contracts</li>
-          </ul>
-          <div class="section_url">
-            <span>2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/yieldvault" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-              <a
-                href="https://casper-yield-agent.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="item_project">
-        <div class="container_img">
-          <ProjectImage file="hermes_presentation" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 385px" />
-        </div>
-        <div class="info_project">
-          <h3>HERMES</h3>
-          <ul>
-            <li>Java</li>
-            <li>SpringBoot</li>
-            <li>Angular</li>
-            <li>SASS - SCSS</li>
-            <li>Typescript</li>
-            <li>PostgreSQL</li>
-          </ul>
-          <div class="section_url">
-            <span data-i18n="project.hermes.date">MARZO_2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/hermes" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-              <a href="https://hermes-inky-two.vercel.app/" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="item_project">
-        <div class="container_img">
-          <ProjectImage file="Portfolio_Web" sizes="(max-width: 720px) 92vw, (max-width: 1099px) 48vw, 385px" />
-        </div>
-        <div class="info_project">
-          <h3>PORTFOLIO WEB</h3>
-          <ul>
-            <li>AstroJS</li>
-            <li>JavaScript</li>
-            <li>SASS - SCSS</li>
-            <li>CSS3</li>
-            <li>HTML5</li>
-          </ul>
-          <div class="section_url">
-            <span data-i18n="project.portfolio.date">MAYO_2026</span>
-            <div class="btn_group">
-              <a href="/portfolio/projects/portfolio" class="btn_details">
-                <span data-i18n="projects.details">VER DETALLES</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-              <a href="https://maurezg7.github.io/portfolio/" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="projects.site">SITIO WEB</span>
-                <svg viewBox="0 0 16 16">
-                  <path
-                    fill-rule="evenodd"
-                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </li>
-    </ul>
+        <span class="ops__count" aria-hidden="true">{String(rest.length).padStart(2, "0")}</span>
+      </header>
+      <div class="ops__grid ops__grid--auto" data-rem2={rem(2)} data-rem3={rem(3)} data-rem4={rem(4)} data-rem5={rem(5)}>
+        {rest.map((p) => (
+          <ProjectCard project={p} index={serial(p.id)} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, (max-width: 1799px) 31vw, (max-width: 2799px) 23vw, 19vw" />
+        ))}
+      </div>
+    </section>
   </div>
 </Layout>

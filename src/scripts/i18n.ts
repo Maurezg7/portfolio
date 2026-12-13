@@ -14,7 +14,7 @@ const messages: Record<Lang, Record<string, string>> = {
 
     "home.role": "Full stack developer",
     "home.line":
-      "I build Java APIs with Spring Boot and interfaces with React. I also write C and I’m learning Rust.",
+      "I build Java APIs with Spring Boot and interfaces with React. I also write C, C++ and Go, and I’m learning Rust.",
     "home.cta": "About me",
     "home.cta2": "View projects",
     "home.award": "1st place · Argentina Space Hackathon",
@@ -38,7 +38,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "home.cta.btn": "CONTACT ME",
     "home.status": "Available for new projects",
 
-    "about.kicker": "ABOUT_ME",
+    "about.kicker": "About me",
     "about.title": "FULL STACK DEVELOPER",
     "about.tab.me": "About me",
     "about.tab.back": "Backend",
@@ -47,9 +47,9 @@ const messages: Record<Lang, Record<string, string>> = {
       "I'm Mauro, a full stack developer studying at UPATECO. I turn ideas into products that are live and working, and I look for a team where I can contribute from day one.",
     "about.me.text":
       "I work on the product end to end: 1st place at the Argentina Space Hackathon (Football Challenge), 2nd place at the PunaTech Hackathon and several deployed projects, with Java and Spring Boot backends and React interfaces. I am now learning Rust. English B1.",
-    "about.back.title": "Java + Spring · learning Rust",
+    "about.back.title": "Java + Spring · Go · learning Rust",
     "about.back.text":
-      "I design secure REST APIs in Java with Spring Boot, Spring Security and Spring Data JPA: JWT, validation and clear error handling. DTO and SOLID keep the code easy to maintain. I am learning Rust (Tokio, Axum, Actix Web, SQLx and Serde): I have already deployed a smart contract on Casper Testnet with Odra.",
+      "I design secure REST APIs in Java with Spring Boot, Spring Security and Spring Data JPA: JWT, validation and clear error handling. DTO and SOLID keep the code easy to maintain. I also write Go (Gin, Echo, Fiber, Chi, GORM and gRPC) and C and C++. I am learning Rust (Tokio, Axum, Actix Web, SQLx and Serde): I have already deployed a smart contract on Casper Testnet with Odra.",
     "about.front.title": "React",
     "about.front.text":
       "Fast, accessible interfaces that adapt from a smartwatch to a TV, connected to REST APIs with predictable state.",
@@ -92,15 +92,15 @@ const messages: Record<Lang, Record<string, string>> = {
 
     "projects.group.work": "WORK EXPERIENCE",
     "projects.group.work.sub": "No Country · work simulation · agile team · October 2026",
-    "projects.group.argspace": "My latest hackathon · 2 projects · 🏆 1st place in the Football Challenge",
+    "projects.group.argspace": "My latest hackathon · 2 projects · 1st place in the Football Challenge",
     "project.tein.badge": "NATIVE APP · RUST",
     "project.tein.date": "DECEMBER_2026",
     "project.tein.desc":
       "Tein is a native cross-platform music player written in Rust, with no Electron or WebView, available for Android (8.0 to 15, 32-bit and 64-bit), Windows, Linux and FreeBSD. It brings your local library, multi-platform search and downloads into one lightweight app (22.3 MB universal APK), with no accounts, no ads and no tracking. It includes a 10-band equalizer, a live FFT audio visualizer, synced lyrics (.lrc), 69 built-in themes and Winamp .wsz skin import.",
     "project.tein.points":
       "Native Rust core with Slint UI, Rodio (audio) and Lofty (tags and cover art), no Electron or WebView||True cross-platform: universal Android APK (32- and 64-bit ARM), Windows x64, Linux packages (.deb, .rpm, Arch, Void) and FreeBSD||10-band equalizer + preamp with 10 presets, crossfade, playback speed, L/R balance and sleep timer||Live FFT spectrum visualizer and oscilloscope driven by real audio, synced lyrics (.lrc) and Android home widget||69 built-in themes (including Winamp, Frutiger Aero and themed skins) + Winamp .wsz skin import||Multi-platform search and downloads from YouTube, SoundCloud, Audius, Spotify and Apple Music straight into your offline library",
-    "project.achique.badge": "🏆 1ST PLACE — FOOTBALL CHALLENGE",
-    "project.achique.award": "🏆 1ST PLACE — FOOTBALL CHALLENGE · ARGENTINA SPACE 2026 HACKATHON",
+    "project.achique.badge": "1ST PLACE — FOOTBALL CHALLENGE",
+    "project.achique.award": "1ST PLACE — FOOTBALL CHALLENGE · ARGENTINA SPACE 2026 HACKATHON",
     "project.achique.date": "NOVEMBER_2026",
     "project.achique.desc":
       "Achique is a platform for live blocking orders against pirate football streaming, built for the Football Challenge at the Argentina Space 2026 Hackathon. During a match, every detected pirate stream reaches a duty judge as a case file with verifiable evidence, and the judge approves it with one click. The platform signs the order at that moment, sends it to each provider in the kind of block it accepts, tracks the confirmation, retries the ones that fail and lets IP blocks expire on their own when the match ends. It is written in Python with only the standard library and runs against the official challenge simulator.",
@@ -123,14 +123,15 @@ const messages: Record<Lang, Record<string, string>> = {
     "project.cazatalentos.desc":
       "Cazatalentos is the public record of who believed in an artist first. Early supporters sign on-chain, and if the artist succeeds they share a reward pool in proportion to how early they backed. It is a monorepo built for the Monad hackathon: an immutable Solidity contract with no admin or proxy, a React web app with wallet login, and a NestJS API with Prisma and PostgreSQL.",
     "project.cazatalentos.points":
-      "Immutable Solidity contract: no proxy, no owner, no admin, with 87+ tests and 6 invariants||Early backers are protected from dilution: weight is computed with an O(1) snapshot||Pull payments and strict approval rules with a 20% quorum||React web app with wallet login (Privy, wagmi, viem)||NestJS API on Fastify with Prisma, rate limiting and structured logs||Deployed on Monad Testnet, with documented technical decisions","project.sem.badge": "🏆 2ND PLACE — PUNATECH HACKATHON",
+      "Immutable Solidity contract: no proxy, no owner, no admin, with 87+ tests and 6 invariants||Early backers are protected from dilution: weight is computed with an O(1) snapshot||Pull payments and strict approval rules with a 20% quorum||React web app with wallet login (Privy, wagmi, viem)||NestJS API on Fastify with Prisma, rate limiting and structured logs||Deployed on Monad Testnet, with documented technical decisions",
+    "project.sem.badge": "2ND PLACE — PUNATECH HACKATHON",
     "project.sem.date": "MAY_2026",
     "project.estelares.badge": "HACKATHON · ARGENTINA CHALLENGE",
     "project.estelares.date": "SEPTEMBER_2026",
     "project.invoice.badge": "HACKATHON · ALEPH",
     "project.invoice.date": "AUGUST_2026",
     "project.meetflow.badge": "WORK EXPERIENCE · NO COUNTRY",
-    "project.meetflow.work": "💼 WORK EXPERIENCE · NO COUNTRY",
+    "project.meetflow.work": "WORK EXPERIENCE · NO COUNTRY",
     "project.meetflow.date": "OCTOBER_2026",
     "project.hermes.date": "MARCH_2026",
     "project.portfolio.date": "MAY_2026",
@@ -174,7 +175,7 @@ const messages: Record<Lang, Record<string, string>> = {
       "SEM Salta is a metered parking system. People pay for parking time online. It uses MercadoPago and has an admin panel for zones, prices and users. Built for the Municipality of Salta and awarded 2nd place at the PunaTech Hackathon.",
     "project.sem.points":
       "MercadoPago integration||Admin panel||Backend with NestJS and PostgreSQL||Frontend with React, Vite and Tailwind||Deployed on Vercel",
-    "project.sem.award": "🏆 2ND PLACE — PUNATECH HACKATHON",
+    "project.sem.award": "2ND PLACE — PUNATECH HACKATHON",
 
     "contact.tag": "CONTACT_",
     "contact.line":
@@ -188,6 +189,109 @@ const messages: Record<Lang, Record<string, string>> = {
     "contact.emailPh": "hello@example.com",
     "contact.messagePh": "Tell me your idea...",
     "contact.send": "SEND MESSAGE",
+
+    "a11y.skip": "Skip to content",
+    "nav.brand": "Mauro Gomez, home",
+    "nav.main": "Main",
+    "nav.menuLabel": "MENU",
+    "nav.system": "SYSTEM MENU",
+    "nav.channels": "CHANNELS",
+    "nav.cvShort": "CV (PDF)",
+    "foot.line": "Full stack · Java + React · C, C++ and Go · learning Rust",
+    "foot.nav": "Footer",
+    "foot.navTitle": "NAVIGATION",
+    "foot.home": "Home",
+    "foot.about": "About me",
+    "foot.skills": "Skills",
+    "foot.projects": "Projects",
+    "foot.contact": "Contact",
+    "foot.trackers": "NO TRACKERS",
+    "foot.top": "Back to top",
+
+    "home.genre.systems": "SYSTEMS",
+    "home.stat.u1": "ST PLACE",
+    "home.stat.l1": "Argentina Space Hackathon",
+    "home.stat.u2": "ND PLACE",
+    "home.stat.l2": "PunaTech Hackathon",
+    "home.stat.u3": "PROJECTS",
+    "home.stat.l3": "Hackathons, work and personal",
+    "home.nodus.alt": "NODUS, the sentinel mecha of this portfolio",
+    "home.tick.rust": "RUST · LEARNING",
+    "home.tick.first": "1ST PLACE · ARGENTINA SPACE",
+    "home.tick.second": "2ND PLACE · PUNATECH",
+    "home.scroll": "Explore",
+    "home.loadout.kicker": "Loadout",
+    "home.loadout.title": "Main stack",
+    "home.loadout.all": "See full arsenal",
+    "home.loadout.equipped": "EQUIPPED",
+    "home.feat.kicker": "Mission log",
+    "home.cta.kicker": "Open channel",
+    "home.cta.lead": "Tell me about your idea or what you are looking for, and let's talk.",
+
+    "about.title.a": "Full stack",
+    "about.title.b": "developer",
+    "about.tabs": "Profile",
+    "about.photo": "Mauro Gomez, full stack developer",
+    "about.id.title": "PILOT FILE",
+    "about.id.verified": "ID VERIFIED",
+    "about.id.name": "NAME",
+    "about.id.class": "CLASS",
+    "about.id.classValue": "Full stack",
+    "about.id.core": "CORE",
+    "about.id.systems": "SYSTEMS",
+    "about.id.school": "EDUCATION",
+    "about.id.langs": "LANGUAGES",
+    "about.id.langsValue": "ES native · EN B1",
+    "about.id.status": "STATUS",
+    "about.next": "Keep exploring",
+    "about.log.title": "Service record",
+    "about.log.tein": "Tein: native music player in Rust",
+    "about.log.ach": "1st place · Argentina Space Hackathon (Football Challenge)",
+    "about.log.meet": "Work experience at No Country with MeetFlow",
+    "about.log.sem": "2nd place · PunaTech Hackathon with SEM Salta",
+    "about.log.now": "ONGOING",
+    "about.log.school": "Student at UPATECO",
+
+    "skills.kicker": "Arsenal",
+    "skills.lead": "What I use every day, what I am learning and what comes next.",
+    "skills.go": "BACKEND · GO",
+    "skills.stat.learning": "learning",
+    "skills.legend": "Status",
+
+    "projects.lead": "Hackathons, work experience and personal projects: from idea to deployment.",
+    "projects.stat.total": "missions",
+    "projects.stat.awards": "awards",
+    "projects.group.more": "MORE MISSIONS",
+    "projects.group.more.sub": "Hackathons, native apps and personal projects",
+    "projects.stack": "Technologies",
+    "projects.crumbs": "Breadcrumb",
+    "projects.file": "MISSION FILE",
+    "projects.f.code": "CODE",
+    "projects.f.date": "DATE",
+    "projects.f.type": "TYPE",
+    "projects.f.tech": "TECHNOLOGIES",
+    "projects.f.site": "SITE",
+    "projects.f.live": "ONLINE",
+    "projects.f.repo": "SOURCE CODE",
+    "projects.f.public": "PUBLIC",
+    "projects.more": "More projects",
+    "projects.prev": "PREVIOUS MISSION",
+    "projects.next": "NEXT MISSION",
+    "project.agrocentinela.badge": "HACKATHON · KIRO + AWS",
+    "project.yieldvault.badge": "BUILDATHON · CASPER",
+    "project.hermes.badge": "FULL STACK · JAVA",
+    "project.portfolio.badge": "ASTRO · THIS SITE",
+
+    "contact.kicker": "Contact",
+    "contact.title1": "LET'S ",
+    "contact.title2": "TALK",
+    "contact.direct": "DIRECT EMAIL",
+    "contact.copy": "Copy email",
+    "contact.copied": "Copied",
+    "contact.socials": "Social networks",
+    "contact.form.title": "Send a message",
+    "contact.min": "At least 10 characters.",
+    "contact.via": "Sent with Formspree.",
   },
 };
 
@@ -234,6 +338,13 @@ function apply(root: ParentNode = document) {
     if (!key || lang !== "en") return;
     const value = t(key);
     if (value) el.setAttribute("aria-label", value);
+  });
+
+  root.querySelectorAll<HTMLImageElement>("[data-i18n-alt]").forEach((el) => {
+    const key = el.dataset.i18nAlt;
+    if (!key || lang !== "en") return;
+    const value = t(key);
+    if (value) el.alt = value;
   });
 
   root.querySelectorAll<HTMLAnchorElement>("[data-href-es][data-href-en]").forEach((el) => {

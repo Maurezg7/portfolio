@@ -1,8 +1,19 @@
 ---
-import Nav from '../components/shared/Nav.astro';
-import { ClientRouter } from 'astro:transitions';
-const { title = "Mi Portfolio" } = Astro.props;
-const description = "Mauro Gomez, desarrollador full stack: backend en Java con Spring Boot e interfaces en React, aprendiendo Rust. 1.er puesto en el Hackathon Argentina Space y 2º en PunaTech.";
+import Nav from "../components/shared/Nav.astro";
+import Footer from "../components/shared/Footer.astro";
+import { ClientRouter } from "astro:transitions";
+import "../assets/styles/scss/mecha.scss";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Mauro Gomez - Full Stack",
+  description = "Mauro Gomez, desarrollador full stack: backend en Java con Spring Boot e interfaces en React. También programa en C, C++ y Go, y está aprendiendo Rust. 1.er puesto en el Hackathon Argentina Space y 2º en PunaTech.",
+} = Astro.props;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -10,8 +21,8 @@ const jsonLd = {
   jobTitle: "Full Stack Developer",
   description,
   url: "https://maurezg7.github.io/portfolio/",
-  sameAs: ["https://github.com/Maurezg7"],
-  knowsAbout: ["Java", "Spring Boot", "React", "C"],
+  sameAs: ["https://github.com/Maurezg7", "https://www.linkedin.com/in/maurezg7/"],
+  knowsAbout: ["Java", "Spring Boot", "React", "C", "C++", "Go"],
   alumniOf: "UPATECO",
 };
 ---
@@ -19,9 +30,9 @@ const jsonLd = {
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#040605" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
@@ -31,112 +42,58 @@ const jsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://maurezg7.github.io/portfolio/image/brand/nodus-og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
     <link rel="preload" href="/portfolio/fonts/Heavitas.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/portfolio/fonts/nNungo.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Secuencia de arranque: una vez por sesión y nunca con movimiento reducido.
+      try {
+        if (!sessionStorage.getItem("mg-boot") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("is-boot");
+          sessionStorage.setItem("mg-boot", "1");
+        }
+      } catch (e) {}
+    </script>
     <ClientRouter />
   </head>
   <body>
+    <div class="boot" aria-hidden="true">
+      <div class="boot__door boot__door--top"></div>
+      <div class="boot__door boot__door--bottom"></div>
+      <div class="boot__console">
+        <p>NODUS-OS v26.12 // UNIT MG-07</p>
+        <p>CORE ............... <b>OK</b></p>
+        <p>JAVA · SPRING ...... <b>OK</b></p>
+        <p>REACT .............. <b>OK</b></p>
+        <p>C · C++ · GO ....... <b>OK</b></p>
+        <p>RUST ............... <span class="warn">SYNC ▓▓▓▓░░</span></p>
+        <div class="boot__bar"><i></i></div>
+      </div>
+    </div>
+
+    <div class="fx" aria-hidden="true" transition:persist="fx">
+      <i class="fx__grain"></i><i class="fx__scan"></i><i class="fx__vignette"></i>
+    </div>
+
+    <div class="hud-frame" aria-hidden="true" transition:persist="hud-frame">
+      <div class="hud-frame__corners"></div>
+      <div class="hud-frame__side"><b>NODUS-OS</b><i></i><span>v26.12</span><i></i><span>MG-07</span><i></i><span>SYS ONLINE</span></div>
+      <div class="hud-frame__ruler"><span class="hud-frame__marker" data-hud-marker>000%</span></div>
+      <div class="hud-frame__coords"><span data-hud-xy>X 0000 · Y 0000</span><span data-hud-clock>T+00:00:00</span></div>
+    </div>
+
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
     <Nav />
-    <main transition:animate="fade">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
+    <Footer />
+
+    <div class="reticle" aria-hidden="true" transition:persist="reticle"><i></i><b>LOCK</b></div>
+
     <script>
-      import { initLanguage } from "../scripts/i18n";
-      const bootLanguage = () => initLanguage();
-      document.addEventListener("astro:page-load", bootLanguage);
-      bootLanguage();
-
-      // Scroll reveal
-      const bindReveal = () => {
-        const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
-        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          els.forEach((e) => e.classList.add("is-in"));
-          return;
-        }
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) { const t = en.target as HTMLElement; t.classList.add("is-in"); io.unobserve(t); setTimeout(() => (t.style.transitionDelay = ""), 1000); }
-          });
-        }, { threshold: 0.12 });
-        els.forEach((e, i) => { e.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(e); });
-      };
-      document.addEventListener("astro:page-load", bindReveal);
-      bindReveal();
-
-      // 3D tilt on framed photos
-      const bindTilt = () => {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
-          if (el.dataset.tiltBound) return;
-          el.dataset.tiltBound = "1";
-          el.addEventListener("pointermove", (e) => {
-            const r = el.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - 0.5;
-            const y = (e.clientY - r.top) / r.height - 0.5;
-            el.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.03)`;
-          });
-          el.addEventListener("pointerleave", () => (el.style.transform = ""));
-        });
-      };
-      document.addEventListener("astro:page-load", bindTilt);
-      bindTilt();
+      import "../scripts/fx";
     </script>
   </body>
 </html>
-
-<style is:global>
-  *, *::before, *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html, body {
-    width: 100%;
-    background-color: #0a0a0a;
-    color: #ffffff;
-    overflow-x: hidden;
-  }
-
-  :root {
-    /* Visible navbar height; mirrors the breakpoints in nav.scss so pages can clear it */
-    --nav-h: 10vh;
-    --neon-green: #7dff5a;
-    --neon-orange: #ff9a3d;
-    --white: #ffffff;
-  }
-
-  /* Smart TV / 4K: scale rem up */
-  @media (min-width: 1920px) { html { font-size: 125%; } }
-  @media (min-width: 2560px) { html { font-size: 175%; } }
-  @media (min-width: 3840px) { html { font-size: 250%; } }
-  /* Smartwatch / tiny screens */
-  @media (max-width: 280px) { html { font-size: 70%; } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-
-  ::selection { background: var(--neon-green); color: #0a0a0a; }
-  :focus-visible { outline: 2px solid var(--neon-green); outline-offset: 3px; }
-  html { scroll-behavior: smooth; scrollbar-color: var(--neon-orange) #0a0a0a; scrollbar-width: thin; }
-  body { -webkit-font-smoothing: antialiased; }
-
-  [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  [data-reveal].is-in { opacity: 1; transform: none; }
-  img, svg, video { max-width: 100%; }
-  body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-  /* Round smartwatch screens: keep content off the edges */
-  @media (max-width: 280px) { body { padding-inline: 0.35rem; } }
-  /* Landscape phones: avoid 100vh traps */
-  @media (max-height: 500px) and (orientation: landscape) { #container, #contact_container, #detail_container { min-height: auto; } }
-
-  @media (max-width: 1024px) { :root { --nav-h: 80px; } }
-  @media (max-width: 768px) { :root { --nav-h: 70px; } }
-  @media (max-width: 480px) { :root { --nav-h: 65px; } }
-  @media (max-width: 320px) { :root { --nav-h: 60px; } }
-  @media (max-width: 280px), (max-width: 420px) and (max-height: 420px) { :root { --nav-h: 36px; } }
-
-  main {
-    width: 100%;
-    display: block;
-  }
-</style>

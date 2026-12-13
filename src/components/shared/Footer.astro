@@ -1,0 +1,80 @@
+---
+import Icon from "../Icon.astro";
+import type { IconName } from "../Icon.astro";
+import "../../assets/styles/scss/footer.scss";
+
+const links: { name: string; key: string; href: string; icon: IconName }[] = [
+  { name: "Inicio", key: "foot.home", href: "/portfolio/", icon: "home" },
+  { name: "Sobre mí", key: "foot.about", href: "/portfolio/aboutme/", icon: "user" },
+  { name: "Habilidades", key: "foot.skills", href: "/portfolio/skills/", icon: "cpu" },
+  { name: "Proyectos", key: "foot.projects", href: "/portfolio/projects/", icon: "folder" },
+  { name: "Contacto", key: "foot.contact", href: "/portfolio/contact/", icon: "send" },
+];
+
+const channels: { label: string; href: string; icon: IconName }[] = [
+  { label: "GitHub", href: "https://github.com/Maurezg7", icon: "github" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/maurezg7/", icon: "linkedin" },
+  { label: "X", href: "https://x.com/maurezg7", icon: "x" },
+  { label: "Instagram", href: "https://www.instagram.com/isdeiko/", icon: "instagram" },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="foot__hazard hazard" aria-hidden="true"></div>
+  <div class="foot__grid shell">
+    <div class="foot__brand">
+      <p class="foot__name">MAURO GOMEZ</p>
+      <p class="foot__line" data-i18n="foot.line">Full stack · Java + React · C, C++ y Go · aprendiendo Rust</p>
+      <p class="foot__status"><i class="led"></i><span data-i18n="contact.ready">DISPONIBLE PARA TRABAJAR</span></p>
+    </div>
+
+    <nav class="foot__nav" aria-label="Pie de página" data-i18n-aria="foot.nav">
+      <p class="stencil" data-i18n="foot.navTitle">NAVEGACIÓN</p>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href}><Icon name={link.icon} /><span data-i18n={link.key}>{link.name}</span></a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="foot__channels">
+      <p class="stencil" data-i18n="nav.channels">CANALES</p>
+      <ul>
+        {channels.map((c) => (
+          <li>
+            <a class="btn btn--ghost btn--icon" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={c.label}>
+              <Icon name={c.icon} />
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="btn btn--ghost btn--icon" href="mailto:mauroleonelg7@gmail.com" aria-label="Email">
+            <Icon name="mail" />
+          </a>
+        </li>
+      </ul>
+      <a
+        class="btn btn--warn btn--sm foot__cv"
+        href="/portfolio/docs/Mauro_Gomez_CV_Java_ES.pdf"
+        data-href-es="/portfolio/docs/Mauro_Gomez_CV_Java_ES.pdf"
+        data-href-en="/portfolio/docs/Mauro_Gomez_CV_Java_EN.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="download" /><span data-i18n="cv.title">DESCARGAR CV</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="foot__base shell">
+    <span>© {year} Mauro Gomez</span>
+    <span class="foot__meta stencil"><span>NODUS-OS</span><i></i><span>ASTRO</span><i></i><span data-i18n="foot.trackers">SIN RASTREADORES</span></span>
+    <button class="btn btn--ghost btn--sm btn--icon foot__top" type="button" data-to-top aria-label="Volver arriba" data-i18n-aria="foot.top">
+      <Icon name="arrow-up" />
+    </button>
+  </div>
+</footer>

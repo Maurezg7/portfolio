@@ -1,155 +1,232 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import type { IconName } from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
 import "../assets/styles/scss/aboutme.scss";
 
-const msgItems = [
+const tabs: { id: string; icon: IconName; label: string; labelKey: string; title: string; titleKey: string; text: string; textKey: string }[] = [
   {
+    id: "me",
+    icon: "user",
+    label: "Conóceme",
+    labelKey: "about.tab.me",
     titleKey: "about.me.title",
     textKey: "about.me.text",
-    msgh4:
+    title:
       "Soy Mauro, desarrollador full stack y estudiante en UPATECO. Convierto ideas en productos que funcionan en producción y busco un equipo donde aportar desde el primer día.",
-    msgh5:
-      "Trabajo el producto de punta a punta: 1.er puesto en el Hackathon Argentina Space (Desafío Fútbol), 2º puesto en el Hackathon PunaTech y varios proyectos desplegados, con backend en Java y Spring Boot e interfaces en React. Ahora estoy aprendiendo Rust. Inglés B1.",
+    text: "Trabajo el producto de punta a punta: 1.er puesto en el Hackathon Argentina Space (Desafío Fútbol), 2º puesto en el Hackathon PunaTech y varios proyectos desplegados, con backend en Java y Spring Boot e interfaces en React. Ahora estoy aprendiendo Rust. Inglés B1.",
   },
   {
+    id: "back",
+    icon: "server",
+    label: "Backend",
+    labelKey: "about.tab.back",
     titleKey: "about.back.title",
     textKey: "about.back.text",
-    msgh4: "Java + Spring · aprendiendo Rust",
-    msgh5:
-      "Diseño APIs REST seguras en Java con Spring Boot, Spring Security y Spring Data JPA: JWT, validación y manejo claro de errores. DTO y SOLID para que el código sea fácil de mantener. Estoy aprendiendo Rust (Tokio, Axum, Actix Web, SQLx y Serde): ya desplegué un contrato inteligente en Casper Testnet con Odra.",
+    title: "Java + Spring · Go · aprendiendo Rust",
+    text: "Diseño APIs REST seguras en Java con Spring Boot, Spring Security y Spring Data JPA: JWT, validación y manejo claro de errores. DTO y SOLID para que el código sea fácil de mantener. También programo en Go (Gin, Echo, Fiber, Chi, GORM y gRPC) y en C y C++. Estoy aprendiendo Rust (Tokio, Axum, Actix Web, SQLx y Serde): ya desplegué un contrato inteligente en Casper Testnet con Odra.",
   },
   {
+    id: "front",
+    icon: "layout",
+    label: "Frontend",
+    labelKey: "about.tab.front",
     titleKey: "about.front.title",
     textKey: "about.front.text",
-    msgh4: "React",
-    msgh5:
-      "Interfaces rápidas y accesibles que se adaptan desde un smartwatch hasta una TV, conectadas a APIs REST y con estado predecible.",
+    title: "React",
+    text: "Interfaces rápidas y accesibles que se adaptan desde un smartwatch hasta una TV, conectadas a APIs REST y con estado predecible.",
   },
+];
+
+const pilot = [
+  { label: "NOMBRE", key: "about.id.name", value: "Mauro Gomez" },
+  { label: "CLASE", key: "about.id.class", value: "Full stack", valueKey: "about.id.classValue" },
+  { label: "NÚCLEO", key: "about.id.core", value: "Java · Spring Boot · React" },
+  { label: "SISTEMAS", key: "about.id.systems", value: "C · C++ · Go" },
+  { label: "FORMACIÓN", key: "about.id.school", value: "UPATECO" },
+  { label: "IDIOMAS", key: "about.id.langs", value: "ES nativo · EN B1", valueKey: "about.id.langsValue" },
+];
+
+const record: { date: string; dateKey?: string; icon: IconName; title: string; titleKey: string; href?: string; tone?: string }[] = [
+  { date: "DICIEMBRE_2026", dateKey: "project.tein.date", icon: "cpu", title: "Tein: reproductor de música nativo en Rust", titleKey: "about.log.tein", href: "/portfolio/projects/tein/" },
+  { date: "NOVIEMBRE_2026", dateKey: "project.achique.date", icon: "trophy", title: "1.er puesto · Hackathon Argentina Space (Desafío Fútbol)", titleKey: "about.log.ach", href: "/portfolio/projects/achique/", tone: "award" },
+  { date: "OCTUBRE_2026", dateKey: "project.meetflow.date", icon: "briefcase", title: "Experiencia laboral en No Country con MeetFlow", titleKey: "about.log.meet", href: "/portfolio/projects/meetflow/" },
+  { date: "MAYO_2026", dateKey: "project.sem.date", icon: "medal", title: "2.º puesto · Hackathon PunaTech con SEM Salta", titleKey: "about.log.sem", href: "/portfolio/projects/sem-salta/", tone: "award" },
+  { date: "EN CURSO", dateKey: "about.log.now", icon: "school", title: "Estudiante en UPATECO", titleKey: "about.log.school" },
 ];
 ---
 
-<Layout title="Mauro Gomez - Sobre Mi">
-  <div id="aboutme_container">
-    <div class="container container_img">
-      <img src="/portfolio/image/perfil/Perfil_Photo.webp" alt="Mauro Gomez, full stack developer" data-tilt />
-    </div>
-    <div class="container container_text">
-      <span class="aboutme_label" data-i18n="about.kicker">SOBRE_MÍ</span>
-      <div class="title_mask">
-        <h1 data-i18n="about.title">DESARROLLADOR FULL STACK</h1>
-      </div>
-      <div class="title_line"></div>
-      <ul>
-        <li data-index="0" class="is-active">
-          <div class="icon-box">
-            <svg viewBox="0 0 16 16">
-              <path
-                d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"
-              ></path>
-            </svg>
-          </div>
-          <span data-i18n="about.tab.me">Conóceme</span>
-        </li>
-        <li data-index="1">
-          <div class="icon-box">
-            <svg viewBox="0 0 16 16">
-              <path
-                d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"
-              ></path>
-            </svg>
-          </div>
-          <span data-i18n="about.tab.back">Backend</span>
-        </li>
-        <li data-index="2">
-          <div class="icon-box">
-            <svg viewBox="0 0 16 16">
-              <path
-                d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2zm5 10v2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2v5a2 2 0 0 1-2 2z"
-              ></path>
-            </svg>
-          </div>
-          <span data-i18n="about.tab.front">Frontend</span>
-        </li>
-      </ul>
+<Layout
+  title="Mauro Gomez - Sobre mí"
+  description="Mauro Gomez, desarrollador full stack: backend en Java y Spring Boot, interfaces en React, programación en C, C++ y Go. Premios en hackathons y experiencia laboral."
+>
+  <div class="page about shell">
+    <SectionHead
+      level="h1"
+      idx="02"
+      icon="user"
+      kicker="Sobre mí"
+      kickerKey="about.kicker"
+      code="PILOT-FILE · MG-07"
+      title="Desarrollador"
+      titleKey="about.title.a"
+      accent="full stack"
+      accentKey="about.title.b"
+    />
 
-      <div class="text_block">
-        <h4 id="text-h4" data-i18n="about.me.title">
-          Soy Mauro, desarrollador full stack y estudiante en UPATECO. Convierto ideas en productos que funcionan en producción y busco un equipo donde aportar desde el primer día.
-        </h4>
-        <h5 id="text-h5" data-i18n="about.me.text">
-          Trabajo el producto de punta a punta: 1.er puesto en el Hackathon Argentina Space (Desafío Fútbol), 2º puesto en el Hackathon PunaTech y varios proyectos desplegados, con backend en Java y Spring Boot e interfaces en React. Ahora estoy aprendiendo Rust. Inglés B1.
-        </h5>
-      </div>
+    <div class="about__grid">
+      <aside class="pilot" data-reveal>
+        <div class="pilot__card plate" data-tilt="6" data-live>
+          <span class="screws" aria-hidden="true"></span>
+          <p class="pilot__head">
+            <span><i class="led"></i><span data-i18n="about.id.title">FICHA DE PILOTO</span></span>
+            <b aria-hidden="true">ID·0007</b>
+          </p>
+          <div class="pilot__photo">
+            <img
+              src="/portfolio/image/perfil/Perfil_Photo.webp"
+              width="840"
+              height="840"
+              alt="Mauro Gomez, desarrollador full stack"
+              data-i18n-alt="about.photo"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <span class="brackets" aria-hidden="true"></span>
+            <span class="pilot__scan" aria-hidden="true"></span>
+            <span class="pilot__verified" aria-hidden="true"><Icon name="shield" /><span data-i18n="about.id.verified">ID VERIFICADA</span></span>
+          </div>
+          <dl class="pilot__data">
+            {pilot.map((row) => (
+              <div>
+                <dt data-i18n={row.key}>{row.label}</dt>
+                <dd data-i18n={row.valueKey}>{row.value}</dd>
+              </div>
+            ))}
+            <div class="pilot__status">
+              <dt data-i18n="about.id.status">ESTADO</dt>
+              <dd><i class="led"></i><span data-i18n="contact.ready">DISPONIBLE PARA TRABAJAR</span></dd>
+            </div>
+          </dl>
+          <div class="pilot__code" aria-hidden="true">
+            <span class="pilot__barcode"></span>
+            <span>MG-07 · NODUS-OS</span>
+          </div>
+        </div>
+      </aside>
 
-      <button id="skills" data-i18n="about.cta">HABILIDADES</button>
+      <div class="about__main">
+        <div class="dossier" data-reveal data-tabs>
+          <div class="dossier__tabs" role="tablist" aria-label="Perfil" data-i18n-aria="about.tabs">
+            {tabs.map((tab, i) => (
+              <button
+                type="button"
+                class="dossier__tab"
+                role="tab"
+                id={`tab-${tab.id}`}
+                aria-controls={`panel-${tab.id}`}
+                aria-selected={i === 0 ? "true" : "false"}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                <Icon name={tab.icon} />
+                <span data-i18n={tab.labelKey}>{tab.label}</span>
+                <b aria-hidden="true">0{i + 1}</b>
+              </button>
+            ))}
+          </div>
+          <div class="dossier__screen">
+            <p class="dossier__bar" aria-hidden="true">
+              <span class="dossier__dots"><i></i><i></i><i></i></span>
+              <span>~/mg-07/profile.log</span>
+              <span class="dossier__rec"><i class="led led--red"></i>LIVE</span>
+            </p>
+            {tabs.map((tab, i) => (
+              <div class="dossier__panel" role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} tabindex="0" hidden={i !== 0}>
+                <p class="dossier__prompt" aria-hidden="true">&gt; cat {tab.id}.txt</p>
+                <h2 class="dossier__title" data-i18n={tab.titleKey}>{tab.title}</h2>
+                <p class="dossier__text" data-i18n={tab.textKey}>{tab.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <nav class="about__links" aria-label="Seguir explorando" data-i18n-aria="about.next" data-reveal>
+          <a class="btn btn--primary" href="/portfolio/skills/"><Icon name="cpu" /><span data-i18n="nav.skills">HABILIDADES</span><Icon name="arrow-right" /></a>
+          <a class="btn btn--ghost" href="/portfolio/projects/"><Icon name="folder" /><span data-i18n="nav.projects">PROYECTOS</span></a>
+          <a class="btn btn--ghost" href="/portfolio/contact/"><Icon name="send" /><span data-i18n="nav.contact">CONTACTO</span></a>
+        </nav>
+
+        <section class="record" aria-labelledby="record-title">
+          <p class="record__head" data-reveal>
+            <Icon name="activity" />
+            <span id="record-title" data-i18n="about.log.title">Registro de servicio</span>
+            <i aria-hidden="true"></i>
+          </p>
+          <ol class="record__list" role="list">
+            {record.map((item) => (
+              <li class="record__item" data-tone={item.tone} data-reveal>
+                <span class="record__node" aria-hidden="true"><Icon name={item.icon} /></span>
+                <span class="record__date" data-i18n={item.dateKey}>{item.date}</span>
+                {item.href ? (
+                  <a class="record__title" href={item.href}>
+                    <span data-i18n={item.titleKey}>{item.title}</span><Icon name="arrow-right" />
+                  </a>
+                ) : (
+                  <span class="record__title"><span data-i18n={item.titleKey}>{item.title}</span></span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </div>
   </div>
 </Layout>
 
-<script define:vars={{ msgItems }}>
-  const writeAbout = (el, key, fallback) => {
-    el.dataset.i18n = key;
-    const lang = window.__portfolioLang ? window.__portfolioLang() : "es";
-    const translated = lang === "en" && window.__portfolioT ? window.__portfolioT(key) : "";
-    el.textContent = translated || fallback;
-  };
+<script>
+  // Pestañas accesibles (flechas, Inicio y Fin) con delegación: se registran una sola vez.
+  let bound = false;
 
-  const setupSkillsInteractivity = () => {
-    const buttons = document.querySelectorAll("li[data-index]");
-    const titleDisplay = document.getElementById("text-h4");
-    const descDisplay = document.getElementById("text-h5");
-
-    if (!buttons.length || !titleDisplay || !descDisplay) return;
-
-    buttons.forEach((button) => {
-      if (button.dataset.bound) return;
-      button.dataset.bound = "1";
-      button.addEventListener("click", () => {
-        const index = button.getAttribute("data-index");
-        const info = msgItems[index];
-
-        if (info) {
-          buttons.forEach((item) => item.classList.remove("is-active"));
-          button.classList.add("is-active");
-          writeAbout(titleDisplay, info.titleKey, info.msgh4);
-          writeAbout(descDisplay, info.textKey, info.msgh5);
-          const block = titleDisplay.closest(".text_block");
-          block?.classList.remove("is-swapping");
-          void block?.offsetWidth;
-          block?.classList.add("is-swapping");
-        }
-      });
+  const select = (tab: HTMLElement, focus = false) => {
+    const root = tab.closest<HTMLElement>("[data-tabs]");
+    if (!root) return;
+    root.querySelectorAll<HTMLElement>("[role='tab']").forEach((other) => {
+      const on = other === tab;
+      other.setAttribute("aria-selected", String(on));
+      other.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(other.getAttribute("aria-controls") ?? "");
+      if (!panel) return;
+      panel.hidden = !on;
+      if (on) {
+        panel.classList.remove("is-swapping");
+        void panel.offsetWidth;
+        panel.classList.add("is-swapping");
+      }
     });
+    if (focus) tab.focus();
   };
 
-  const changePage = () => {
-    const buttonAbout = document.getElementById("skills");
-    buttonAbout?.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.location.href = "/portfolio/skills";
+  if (!bound) {
+    bound = true;
+    document.addEventListener("click", (event) => {
+      const tab = (event.target as Element | null)?.closest<HTMLElement>("[data-tabs] [role='tab']");
+      if (tab) select(tab);
     });
-  };
-
-  setupSkillsInteractivity();
-  document.addEventListener("astro:page-load", setupSkillsInteractivity);
-  document.addEventListener("astro:page-load", changePage);
+    document.addEventListener("keydown", (event) => {
+      const tab = (event.target as Element | null)?.closest<HTMLElement>("[data-tabs] [role='tab']");
+      if (!tab) return;
+      const list = [...(tab.parentElement?.querySelectorAll<HTMLElement>("[role='tab']") ?? [])];
+      const i = list.indexOf(tab);
+      const next =
+        event.key === "ArrowRight" || event.key === "ArrowDown" ? list[(i + 1) % list.length]
+        : event.key === "ArrowLeft" || event.key === "ArrowUp" ? list[(i - 1 + list.length) % list.length]
+        : event.key === "Home" ? list[0]
+        : event.key === "End" ? list[list.length - 1]
+        : null;
+      if (!next) return;
+      event.preventDefault();
+      select(next, true);
+    });
+  }
 </script>
-
-<style>
-  *,
-  ::after,
-  ::before {
-    margin: 0%;
-    padding: 0%;
-    box-sizing: border-box;
-  }
-  html,
-  body {
-    background-color: #0a0a0a;
-    color: white;
-    overflow-x: hidden;
-    margin: 0%;
-    padding: 0%;
-    box-sizing: border-box;
-  }
-</style>

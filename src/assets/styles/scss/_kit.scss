@@ -1,0 +1,50 @@
+// Herramientas compartidas (sin salida CSS): geometría blindada y escuadras de mira.
+
+// ---- Geometría blindada ------------------------------------------------------
+// Placa con dos esquinas cortadas (arriba-derecha y abajo-izquierda).
+@function chamfer($c: var(--cut)) {
+  @return polygon(0 0, calc(100% - #{$c}) 0, 100% #{$c}, 100% 100%, #{$c} 100%, 0 calc(100% - #{$c}));
+}
+
+// Solo el contorno de la placa: la misma figura con un agujero interior.
+@function frame($c: var(--cut), $b: var(--bw)) {
+  $k: 0.4142;
+  @return polygon(
+    0 0, 0 calc(100% - #{$c}), #{$c} 100%, 100% 100%, 100% #{$c}, calc(100% - #{$c}) 0, 0 0,
+    #{$b} #{$b},
+    calc(100% - #{$c} - #{$b} * #{$k}) #{$b},
+    calc(100% - #{$b}) calc(#{$c} + #{$b} * #{$k}),
+    calc(100% - #{$b}) calc(100% - #{$b}),
+    calc(#{$c} + #{$b} * #{$k}) calc(100% - #{$b}),
+    #{$b} calc(100% - #{$c} - #{$b} * #{$k}),
+    #{$b} #{$b}
+  );
+}
+
+// Tarjeta de proyecto en horizontal: captura a la izquierda y datos a la derecha.
+@mixin mcard-wide {
+  display: grid;
+  grid-template-columns: minmax(0, min(54%, 52rem)) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+
+  .mcard__strip { grid-column: 1 / -1; }
+  .mcard__media { margin: 1rem; align-self: start; }
+  .mcard__body { padding: 1.4rem 1.6rem 1.6rem 0.4rem; justify-content: center; }
+  .mcard__title { font-size: clamp(2.6rem, 4vw, 4.4rem); }
+  .mcard__text { max-width: 62ch; font-size: 1rem; }
+  .mcard__foot { margin-top: 0.4rem; }
+}
+
+// Cuatro escuadras de mira en las esquinas de un elemento.
+@mixin brackets($color: var(--bk-c, var(--green)), $arm: var(--bk-l, 14px), $w: var(--bk-w, 2px)) {
+  background:
+    linear-gradient($color, $color) top left / $arm $w,
+    linear-gradient($color, $color) top left / $w $arm,
+    linear-gradient($color, $color) top right / $arm $w,
+    linear-gradient($color, $color) top right / $w $arm,
+    linear-gradient($color, $color) bottom left / $arm $w,
+    linear-gradient($color, $color) bottom left / $w $arm,
+    linear-gradient($color, $color) bottom right / $arm $w,
+    linear-gradient($color, $color) bottom right / $w $arm;
+  background-repeat: no-repeat;
+}
