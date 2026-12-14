@@ -86,11 +86,17 @@
     height: 2.35rem;
     flex: none;
     filter: drop-shadow(0 0 8px var(--green-glow));
+  }
+
+  // Solo gira el marco: el hexágono vuelve a calzar consigo mismo y las iniciales quedan derechas.
+  &__frame {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
     transition: transform 0.7s var(--ease-out);
   }
 
-  &:hover &__emblem,
-  &:focus-visible &__emblem { transform: rotate(60deg); }
+  &:hover &__frame,
+  &:focus-visible &__frame { transform: rotate(60deg); }
 
   &__text {
     display: grid;
