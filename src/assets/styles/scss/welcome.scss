@@ -314,7 +314,9 @@
     background: #050806;
     clip-path: chamfer(26px);
 
-    img {
+    img,
+    video {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -332,6 +334,16 @@
         radial-gradient(110% 95% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.65)),
         linear-gradient(180deg, rgba(125, 255, 90, 0.05), rgba(255, 154, 61, 0.04));
     }
+  }
+
+  // Loop de NODUS: aparece sobre la imagen fija recién cuando ya se está reproduciendo.
+  &__loop {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+
+    &.is-on { opacity: 1; }
   }
 
   &__scan {

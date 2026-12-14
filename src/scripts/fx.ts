@@ -141,6 +141,24 @@ function bindLive() {
   document.querySelectorAll("[data-live]").forEach((el) => liveIO?.observe(el));
 }
 
+// ---- Loop de video de NODUS ----------------------------------------------------------------
+// La imagen fija carga primero (es el LCP). El video sólo se descarga y reproduce si hay
+// movimiento permitido, no se pidió ahorro de datos y el monitor está a la vista.
+let loopIO: IntersectionObserver | null = null;
+
+function bindLoop() {
+  loopIO?.disconnect();
+  const video = document.querySelector<HTMLVideoElement>("[data-loop]");
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!video || reduceMotion.matches || saveData || !("IntersectionObserver" in window)) return;
+  video.addEventListener("playing", () => video.classList.add("is-on"), { once: true });
+  loopIO = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  });
+  loopIO.observe(video);
+}
+
 // ---- Inclinación 3D (tarjetas, foto, monitor) ------------------------------------------
 function bindTilt() {
   if (!finePointer.matches || reduceMotion.matches) return;
@@ -310,6 +328,7 @@ function onPage() {
   onScroll();
   bindReveal();
   bindLive();
+  bindLoop();
   bindTilt();
   initReticle();
   initClock();
