@@ -44,7 +44,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "about.tab.back": "Backend",
     "about.tab.front": "Frontend",
     "about.me.title":
-      "I'm Mauro, a full stack developer studying at UPATECO. I turn ideas into products that are live and working, and I look for a team where I can contribute from day one.",
+      "I'm Mauro, a full stack developer and UPATECO graduate. I turn ideas into products that are live and working, and I look for a team where I can contribute from day one.",
     "about.me.text":
       "I work on the product end to end: 1st place at the Argentina Space Hackathon (Football Challenge), 2nd place at the PunaTech Hackathon and several deployed projects, with Java and Spring Boot backends and React interfaces. I am now learning Rust. English B1.",
     "about.back.title": "Java + Spring · Go · learning Rust",
@@ -253,8 +253,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "about.log.ach": "1st place · Argentina Space Hackathon (Football Challenge)",
     "about.log.meet": "Work experience at No Country with MeetFlow",
     "about.log.sem": "2nd place · PunaTech Hackathon with SEM Salta",
-    "about.log.now": "ONGOING",
-    "about.log.school": "Student at UPATECO",
+    "about.log.school": "UPATECO graduate · Software Development degree",
 
     "skills.kicker": "Arsenal",
     "skills.lead": "What I use every day, what I am learning and what comes next.",
