@@ -159,6 +159,80 @@ function bindLoop() {
   loopIO.observe(video);
 }
 
+// ---- Visor 3D de NODUS (Three.js bajo demanda) --------------------------------------------
+// Three.js y el modelo se descargan recién cuando alguien toca "INSPECCIONAR 3D".
+let closeViewer: (() => void) | null = null;
+
+function bindInspect() {
+  closeViewer?.();
+  const button = document.querySelector<HTMLButtonElement>("[data-inspect]");
+  const host = document.querySelector<HTMLElement>("[data-viewer]");
+  const unit = button?.closest<HTMLElement>(".unit");
+  const video = document.querySelector<HTMLVideoElement>("[data-loop]");
+  if (!button || !host || !unit) return;
+  const label = button.querySelector<HTMLElement>(".unit__inspect-on");
+  const idle = label?.textContent ?? "";
+  let dispose: (() => void) | null = null;
+  let busy = false;
+
+  const flash = (es: string, key: string) => {
+    if (!label) return;
+    label.textContent = t(key) || es;
+  };
+
+  const close = () => {
+    dispose?.();
+    dispose = null;
+    host.classList.remove("is-ready");
+    unit.classList.remove("is-inspecting");
+    button.setAttribute("aria-pressed", "false");
+    removeEventListener("keydown", onKey);
+    if (video?.classList.contains("is-on")) video.play().catch(() => {});
+    closeViewer = null;
+  };
+
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === "Escape") close();
+  };
+
+  const open = async () => {
+    busy = true;
+    button.dataset.state = "loading";
+    flash("CARGANDO…", "home.inspect.loading");
+    try {
+      const { mountViewer } = await import("./nodus3d");
+      dispose = await mountViewer(host, "/portfolio/models/nodus.glb", {
+        reduceMotion: reduceMotion.matches,
+        lowPower: matchMedia("(pointer: coarse)").matches,
+      });
+      unit.classList.add("is-inspecting");
+      host.classList.add("is-ready");
+      button.setAttribute("aria-pressed", "true");
+      video?.pause();
+      addEventListener("keydown", onKey);
+      closeViewer = close;
+      if (label) label.textContent = t("home.inspect") || idle;
+    } catch (error) {
+      // Sin WebGL o sin red: avisa y deja la animación como estaba.
+      console.warn("NODUS 3D no disponible:", error);
+      flash("3D NO DISPONIBLE", "home.inspect.error");
+      setTimeout(() => label && (label.textContent = t("home.inspect") || idle), 2600);
+    } finally {
+      busy = false;
+      delete button.dataset.state;
+    }
+  };
+
+  button.addEventListener("click", () => {
+    if (busy) return;
+    if (dispose) close();
+    else void open();
+  });
+}
+
+// Al navegar a otra página, el visor se desarma y libera la placa de video.
+document.addEventListener("astro:before-swap", () => closeViewer?.());
+
 // ---- Inclinación 3D (tarjetas, foto, monitor) ------------------------------------------
 function bindTilt() {
   if (!finePointer.matches || reduceMotion.matches) return;
@@ -329,6 +403,7 @@ function onPage() {
   bindReveal();
   bindLive();
   bindLoop();
+  bindInspect();
   bindTilt();
   initReticle();
   initClock();

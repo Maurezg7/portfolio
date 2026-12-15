@@ -127,9 +127,11 @@ const ticker = [
                 data-i18n-alt="home.nodus.alt"
               />
               <video class="unit__loop" data-loop muted loop playsinline disablepictureinpicture preload="none" width="720" height="634" aria-hidden="true" tabindex="-1">
-                <source src="/portfolio/video/nodus-loop.webm" type="video/webm" />
+                <source src="/portfolio/video/nodus-loop-av1.webm" type='video/webm; codecs="av01.0.04M.08"' />
+                <source src="/portfolio/video/nodus-loop.webm" type='video/webm; codecs="vp9"' />
                 <source src="/portfolio/video/nodus-loop.mp4" type="video/mp4" />
               </video>
+              <div class="unit__viewer" data-viewer></div>
               <span class="unit__scan" aria-hidden="true"></span>
             </div>
             <div class="unit__hud" aria-hidden="true">
@@ -137,7 +139,11 @@ const ticker = [
               <span class="unit__tag unit__tag--tl">FIG.01 // NODUS</span>
               <span class="unit__tag unit__tag--tr"><i class="led led--red"></i>REC <b data-timecode>00:00:00:00</b></span>
               <span class="unit__tag unit__tag--bl">SYNC <b data-sync>98.6</b>%</span>
-              <span class="unit__tag unit__tag--br"><Icon name="code" />CORE LOCK</span>
+              <button class="unit__tag unit__tag--br unit__inspect" type="button" data-inspect aria-pressed="false">
+                <Icon name="code" />
+                <span class="unit__inspect-on" data-i18n="home.inspect">INSPECCIONAR 3D</span>
+                <span class="unit__inspect-off" data-i18n="home.inspect.exit">SALIR DEL 3D</span>
+              </button>
               <span class="unit__lock">
                 <svg viewBox="0 0 100 100">
                   <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 9" />
