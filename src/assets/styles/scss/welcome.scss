@@ -592,6 +592,12 @@
   }
 }
 
+// En tarjetas angostas el tag largo ("APRENDIENDO", "EN PROYECTOS") no entra con ícono.
+.slot { container-type: inline-size; }
+@container (max-width: 120px) {
+  .slot .tag { gap: 0.2em; padding-inline: 0.25rem; letter-spacing: 0; .icon { display: none; } }
+}
+
 // ---- Misiones (proyectos destacados) -----------------------------------------------
 .missions { padding-top: var(--sec-gap); }
 

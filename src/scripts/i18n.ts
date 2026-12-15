@@ -56,7 +56,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "about.cta": "SKILLS",
 
     "skills.label": "Skills",
-    "skills.systems": "SYSTEMS PROGRAMMING",
+    "skills.systems": "C AND C++ · IN PROJECTS",
     "skills.filters": "Filter by area",
     "skills.backend": "BACKEND · JAVA",
     "skills.frontend": "FRONTEND",
@@ -67,7 +67,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "skills.javalearning": "JAVA · LEARNING",
     "skills.next": "JAVA · UP NEXT",
     "skills.math": "MATH",
-    "skills.games": "GAME DEV",
+    "skills.games": "GAME DEV · IN PROJECTS",
     "skills.languages": "LANGUAGES",
     "skills.name.spanish": "Spanish",
     "skills.name.english": "English",
@@ -171,9 +171,9 @@ const messages: Record<Lang, Record<string, string>> = {
       "Login and permissions with JWT||REST API documented with Swagger||Responsive design with SASS/SCSS||Relational database with PostgreSQL||Deployed on Vercel",
 
     "project.portfolio.desc":
-      "Personal portfolio built with Astro. The site shows projects, skills and contact, with native view transitions and a custom dark design.",
+      "Personal portfolio with a retro mecha look, built with Astro as a static site. It is piloted by NODUS, a mecha modeled in Blender that you can inspect in 3D with Three.js. It shows projects, skills and contact in Spanish and English, and loads fast even on modest phones.",
     "project.portfolio.points":
-      "Static site with Astro||View transitions with the View Transitions API||Custom styles with SASS/SCSS||Responsive design for every screen||Deployed on GitHub Pages",
+      "Static site with Astro and native view transitions||NODUS modeled in Blender: animated loop as AV1 video and a Three.js 3D viewer that only downloads when you ask for it||Bilingual (Spanish and English) and responsive, from a watch to a 4K screen||Lightweight: all CSS is inlined in the HTML and the home page JavaScript weighs about 12 KB||Respects reduced motion and data saver||Installed and built with Bun, deployed on GitHub Pages",
 
     "project.sem.desc":
       "SEM Salta is a metered parking system. People pay for parking time online. It uses MercadoPago and has an admin panel for zones, prices and users. Built for the Municipality of Salta and awarded 2nd place at the PunaTech Hackathon.",
@@ -212,7 +212,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "foot.trackers": "NO TRACKERS",
     "foot.top": "Back to top",
 
-    "home.genre.systems": "SYSTEMS",
+    "home.genre.systems": "SQL",
     "home.stat.u1": "ST PLACE",
     "home.stat.l1": "Argentina Space Hackathon",
     "home.stat.u2": "ND PLACE",
@@ -261,7 +261,7 @@ const messages: Record<Lang, Record<string, string>> = {
 
     "skills.kicker": "Arsenal",
     "skills.lead": "What I master, what I have used in projects, what I am learning and what comes next.",
-    "skills.go": "BACKEND · GO",
+    "skills.go": "GO · IN PROJECTS",
     "skills.stat.learning": "learning",
     "skills.legend": "Status",
 

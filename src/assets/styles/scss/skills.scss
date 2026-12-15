@@ -260,6 +260,20 @@
   .icon { width: 0.8rem; height: 0.8rem; }
 }
 
+// La etiqueta se adapta al ancho de su tarjeta, no al de la pantalla:
+// en tarjetas angostas pierde el ícono y se compacta para que "APRENDIENDO" entre entera.
+.module { container-type: inline-size; }
+
+@container (max-width: 120px) {
+  .module .tag {
+    gap: 0.2em;
+    padding-inline: 0.25rem;
+    letter-spacing: 0;
+
+    .icon { display: none; }
+  }
+}
+
 // ---- Responsivo ------------------------------------------------------------------------
 @media (max-width: 767px) {
   .skills__bar { display: block; }

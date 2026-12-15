@@ -32,7 +32,14 @@ const groups: Group[] = [
     ],
   },
   {
-    title: "BACKEND · GO",
+    title: "FRONTEND",
+    key: "skills.frontend",
+    icon: "layout",
+    code: "BAY-F",
+    skills: [known("React", "react.svg"), learning("Next.js", "nextjs.svg")],
+  },
+  {
+    title: "GO · EN PROYECTOS",
     key: "skills.go",
     icon: "bolt",
     code: "BAY-G",
@@ -49,18 +56,18 @@ const groups: Group[] = [
     ],
   },
   {
-    title: "FRONTEND",
-    key: "skills.frontend",
-    icon: "layout",
-    code: "BAY-F",
-    skills: [known("React", "react.svg"), learning("Next.js", "nextjs.svg")],
-  },
-  {
-    title: "PROGRAMACIÓN DE SISTEMAS",
+    title: "C Y C++ · EN PROYECTOS",
     key: "skills.systems",
     icon: "cpu",
     code: "BAY-S",
     skills: [used("C", "c.svg"), used("C++", "cplusplus.svg")],
+  },
+  {
+    title: "VIDEOJUEGOS · EN PROYECTOS",
+    key: "skills.games",
+    icon: "gamepad",
+    code: "GAME",
+    skills: [used("Unity", "unity.svg"), used("Godot", "godotengine.svg")],
   },
   {
     title: "JAVA · APRENDIENDO",
@@ -118,13 +125,6 @@ const groups: Group[] = [
       { name: "Español", icon: dir + "lang-es.svg", key: "skills.name.spanish", level: "native" },
       { name: "Inglés", icon: dir + "lang-en.svg", key: "skills.name.english", level: "b1" },
     ],
-  },
-  {
-    title: "VIDEOJUEGOS",
-    key: "skills.games",
-    icon: "gamepad",
-    code: "GAME",
-    skills: [used("Unity", "unity.svg"), used("Godot", "godotengine.svg")],
   },
 ];
 
@@ -217,6 +217,12 @@ const masteredCount = all.filter((s) => !s.status && !s.level && !s.key).length;
                   <span class:list={["tag", { "tag--next": skill.status === "next", "tag--used": skill.status === "used" }]}>
                     <Icon name={statusIcon[skill.status]} />
                     <span data-i18n={`skills.tag.${skill.status}`}>{statusLabel[skill.status]}</span>
+                  </span>
+                )}
+                {!skill.status && !skill.level && !skill.key && (
+                  <span class="tag tag--level">
+                    <Icon name="check" />
+                    <span data-i18n="skills.tag.known">DOMINIO</span>
                   </span>
                 )}
                 {skill.level && (
