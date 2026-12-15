@@ -24,8 +24,8 @@ const tabs: { id: string; icon: IconName; label: string; labelKey: string; title
     labelKey: "about.tab.back",
     titleKey: "about.back.title",
     textKey: "about.back.text",
-    title: "Java + Spring · Go · aprendiendo Rust",
-    text: "Diseño APIs REST seguras en Java con Spring Boot, Spring Security y Spring Data JPA: JWT, validación y manejo claro de errores. DTO y SOLID para que el código sea fácil de mantener. También programo en Go (Gin, Echo, Fiber, Chi, GORM y gRPC) y en C y C++. Estoy aprendiendo Rust (Tokio, Axum, Actix Web, SQLx y Serde): ya desplegué un contrato inteligente en Casper Testnet con Odra.",
+    title: "Java + Spring Boot + SQL",
+    text: "Diseño APIs REST seguras en Java con Spring Boot, Spring Security y Spring Data JPA: JWT, validación y manejo claro de errores. DTO y SOLID para que el código sea fácil de mantener, y bases de datos SQL en PostgreSQL. En proyectos también usé Go (Gin, Echo, Fiber, Chi, GORM y gRPC), C y C++, y estoy aprendiendo Rust (Tokio, Axum, Actix Web, SQLx y Serde): ya desplegué un contrato inteligente en Casper Testnet con Odra.",
   },
   {
     id: "front",
@@ -42,8 +42,8 @@ const tabs: { id: string; icon: IconName; label: string; labelKey: string; title
 const pilot = [
   { label: "NOMBRE", key: "about.id.name", value: "Mauro Gomez" },
   { label: "CLASE", key: "about.id.class", value: "Full stack", valueKey: "about.id.classValue" },
-  { label: "NÚCLEO", key: "about.id.core", value: "Java · Spring Boot · React" },
-  { label: "SISTEMAS", key: "about.id.systems", value: "C · C++ · Go" },
+  { label: "DOMINIO", key: "about.id.core", value: "Java · Spring Boot · SQL · React" },
+  { label: "EN PROYECTOS", key: "about.id.systems", value: "Go · C · C++" },
   { label: "FORMACIÓN", key: "about.id.school", value: "UPATECO" },
   { label: "IDIOMAS", key: "about.id.langs", value: "ES nativo · EN B1", valueKey: "about.id.langsValue" },
 ];
@@ -59,7 +59,7 @@ const record: { date: string; dateKey?: string; icon: IconName; title: string; t
 
 <Layout
   title="Mauro Gomez - Sobre mí"
-  description="Mauro Gomez, desarrollador full stack: backend en Java y Spring Boot, interfaces en React, programación en C, C++ y Go. Premios en hackathons y experiencia laboral."
+  description="Mauro Gomez, desarrollador full stack: domina Java, Spring Boot, SQL y React. Premios en hackathons y experiencia laboral."
 >
   <div class="page about shell">
     <SectionHead

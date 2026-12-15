@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = "Mauro Gomez - Full Stack",
-  description = "Mauro Gomez, desarrollador full stack: backend en Java con Spring Boot e interfaces en React. También programa en C, C++ y Go, y está aprendiendo Rust. 1.er puesto en el Hackathon Argentina Space y 2º en PunaTech.",
+  description = "Mauro Gomez, desarrollador full stack: domina Java con Spring Boot y SQL en el backend, y React en el frontend. Usó Go, C y C++ en proyectos y está aprendiendo Rust. 1.er puesto en el Hackathon Argentina Space y 2º en PunaTech.",
 } = Astro.props;
 
 const jsonLd = {
@@ -22,7 +22,7 @@ const jsonLd = {
   description,
   url: "https://maurezg7.github.io/portfolio/",
   sameAs: ["https://github.com/Maurezg7", "https://www.linkedin.com/in/maurezg7/"],
-  knowsAbout: ["Java", "Spring Boot", "React", "C", "C++", "Go"],
+  knowsAbout: ["Java", "Spring Boot", "SQL", "PostgreSQL", "React"],
   alumniOf: "UPATECO",
 };
 ---
@@ -65,9 +65,9 @@ const jsonLd = {
       <div class="boot__console">
         <p>NODUS-OS v26.12 // UNIT MG-07</p>
         <p>CORE ............... <b>OK</b></p>
-        <p>JAVA · SPRING ...... <b>OK</b></p>
+        <p>JAVA · SPRING · SQL  <b>OK</b></p>
         <p>REACT .............. <b>OK</b></p>
-        <p>C · C++ · GO ....... <b>OK</b></p>
+        <p>GO · C · C++ ....... <span class="warn">EXP</span></p>
         <p>RUST ............... <span class="warn">SYNC ▓▓▓▓░░</span></p>
         <div class="boot__bar"><i></i></div>
       </div>

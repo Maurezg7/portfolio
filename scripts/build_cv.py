@@ -80,7 +80,7 @@ CV = {
             ("Backend", "Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate, Maven, JWT, APIs REST"),
             ("Frontend", "React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite"),
             ("Datos y herramientas", "PostgreSQL, SQL, modelado relacional, Git, GitHub, Docker, Nginx"),
-            ("Programación de sistemas", "C"),
+            ("Usé en proyectos", "Go, C, C++, NestJS, Express, Angular y Python"),
             ("Prácticas", "Programación orientada a objetos (POO), MVC, SOLID, DTO, metodologías ágiles"),
             ("En aprendizaje", "JUnit, Mockito, Kafka, Spring Cloud, Kubernetes, AWS, GitHub Actions y Next.js"),
             ("Rust (en aprendizaje)", "Tokio, Axum, Actix Web, SQLx, Serde y Odra"),
@@ -217,7 +217,7 @@ CV = {
             ("Backend", "Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate, Maven, JWT, REST APIs"),
             ("Frontend", "React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite"),
             ("Data & tools", "PostgreSQL, SQL, relational modeling, Git, GitHub, Docker, Nginx"),
-            ("Systems programming", "C"),
+            ("Used in projects", "Go, C, C++, NestJS, Express, Angular and Python"),
             ("Practices", "Object-oriented programming (OOP), MVC, SOLID, DTO, agile development"),
             ("Currently learning", "JUnit, Mockito, Kafka, Spring Cloud, Kubernetes, AWS, GitHub Actions and Next.js"),
             ("Rust (currently learning)", "Tokio, Axum, Actix Web, SQLx, Serde and Odra"),
@@ -409,7 +409,7 @@ def build(lang, font, bold):
         creator="Mauro Gomez",
         author="Mauro Gomez",
         subject=cv["subject"],
-        keywords="Java, Spring Boot, React, TypeScript, PostgreSQL, C, Rust",
+        keywords="Java, Spring Boot, Spring Security, Spring Data JPA, SQL, PostgreSQL, React, TypeScript",
         lang=cv["lang"],
     )
     doc.build(story)

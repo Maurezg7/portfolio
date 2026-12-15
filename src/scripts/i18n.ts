@@ -14,7 +14,7 @@ const messages: Record<Lang, Record<string, string>> = {
 
     "home.role": "Full stack developer",
     "home.line":
-      "I build Java APIs with Spring Boot and interfaces with React. I also write C, C++ and Go, and I’m learning Rust.",
+      "I master Java with Spring Boot and SQL on the backend, and React on the frontend. I have used Go, C and C++ in projects and I’m learning Rust.",
     "home.cta": "About me",
     "home.cta2": "View projects",
     "home.award": "1st place · Argentina Space Hackathon",
@@ -47,9 +47,9 @@ const messages: Record<Lang, Record<string, string>> = {
       "I'm Mauro, a full stack developer and UPATECO graduate. I turn ideas into products that are live and working, and I look for a team where I can contribute from day one.",
     "about.me.text":
       "I work on the product end to end: 1st place at the Argentina Space Hackathon (Football Challenge), 2nd place at the PunaTech Hackathon and several deployed projects, with Java and Spring Boot backends and React interfaces. I am now learning Rust. English B1.",
-    "about.back.title": "Java + Spring · Go · learning Rust",
+    "about.back.title": "Java + Spring Boot + SQL",
     "about.back.text":
-      "I design secure REST APIs in Java with Spring Boot, Spring Security and Spring Data JPA: JWT, validation and clear error handling. DTO and SOLID keep the code easy to maintain. I also write Go (Gin, Echo, Fiber, Chi, GORM and gRPC) and C and C++. I am learning Rust (Tokio, Axum, Actix Web, SQLx and Serde): I have already deployed a smart contract on Casper Testnet with Odra.",
+      "I design secure REST APIs in Java with Spring Boot, Spring Security and Spring Data JPA: JWT, validation and clear error handling. DTO and SOLID keep the code easy to maintain, with SQL databases in PostgreSQL. In projects I have also used Go (Gin, Echo, Fiber, Chi, GORM and gRPC), C and C++, and I am learning Rust (Tokio, Axum, Actix Web, SQLx and Serde): I have already deployed a smart contract on Casper Testnet with Odra.",
     "about.front.title": "React",
     "about.front.text":
       "Fast, accessible interfaces that adapt from a smartwatch to a TV, connected to REST APIs with predictable state.",
@@ -76,6 +76,10 @@ const messages: Record<Lang, Record<string, string>> = {
     "skills.name.algebra": "Algebra",
     "skills.name.calculus": "Calculus",
     "skills.tag.learning": "LEARNING",
+    "skills.tag.used": "IN PROJECTS",
+    "skills.tag.known": "MASTERED",
+    "skills.stat.mastered": "mastered",
+    "home.tick.used": "GO · C · C++ · IN PROJECTS",
     "skills.tag.next": "UP NEXT",
 
     "projects.kicker": "Projects",
@@ -197,7 +201,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "nav.system": "SYSTEM MENU",
     "nav.channels": "CHANNELS",
     "nav.cvShort": "CV (PDF)",
-    "foot.line": "Full stack · Java + React · C, C++ and Go · learning Rust",
+    "foot.line": "Full stack · Java + Spring Boot + SQL · React · learning Rust",
     "foot.nav": "Footer",
     "foot.navTitle": "NAVIGATION",
     "foot.home": "Home",
@@ -241,8 +245,8 @@ const messages: Record<Lang, Record<string, string>> = {
     "about.id.name": "NAME",
     "about.id.class": "CLASS",
     "about.id.classValue": "Full stack",
-    "about.id.core": "CORE",
-    "about.id.systems": "SYSTEMS",
+    "about.id.core": "MASTERED",
+    "about.id.systems": "IN PROJECTS",
     "about.id.school": "EDUCATION",
     "about.id.langs": "LANGUAGES",
     "about.id.langsValue": "ES native · EN B1",
@@ -256,7 +260,7 @@ const messages: Record<Lang, Record<string, string>> = {
     "about.log.school": "UPATECO graduate · Software Development degree",
 
     "skills.kicker": "Arsenal",
-    "skills.lead": "What I use every day, what I am learning and what comes next.",
+    "skills.lead": "What I master, what I have used in projects, what I am learning and what comes next.",
     "skills.go": "BACKEND · GO",
     "skills.stat.learning": "learning",
     "skills.legend": "Status",

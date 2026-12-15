@@ -18,10 +18,10 @@ const lang = "/portfolio/image/languages/";
 const loadout = [
   { name: "Java", icon: "java.svg" },
   { name: "Spring Boot", icon: "springboot.svg" },
+  { name: "PostgreSQL", icon: "postgresql.svg" },
   { name: "React", icon: "react.svg" },
-  { name: "C", icon: "c.svg" },
-  { name: "C++", icon: "cplusplus.svg" },
-  { name: "Go", icon: "go.svg", wide: true },
+  { name: "Go", icon: "go.svg", wide: true, used: true },
+  { name: "C++", icon: "cplusplus.svg", used: true },
   { name: "Rust", icon: "rust.svg", learning: true },
 ];
 
@@ -31,10 +31,8 @@ const ticker = [
   { text: "SPRING BOOT" },
   { text: "SPRING SECURITY" },
   { text: "POSTGRESQL" },
-  { text: "DOCKER" },
   { text: "REACT" },
-  { text: "C · C++" },
-  { text: "GO" },
+  { text: "GO · C · C++ · EN PROYECTOS", key: "home.tick.used" },
   { text: "RUST · APRENDIENDO", key: "home.tick.rust" },
   { text: "1.ER PUESTO · ARGENTINA SPACE", key: "home.tick.first" },
   { text: "2.º PUESTO · PUNATECH", key: "home.tick.second" },
@@ -80,7 +78,7 @@ const ticker = [
         </p>
         <h2 class="hero__role intro" style="--i:3" data-i18n="home.role">Desarrollador full stack</h2>
         <p class="hero__summary intro" style="--i:4" data-i18n="home.line">
-          Desarrollo APIs en Java con Spring Boot e interfaces en React. También programo en C, C++ y Go, y estoy aprendiendo Rust.
+          Domino Java con Spring Boot y SQL en el backend, y React en el frontend. Usé Go, C y C++ en proyectos y estoy aprendiendo Rust.
         </p>
         <div class="hero__actions intro" style="--i:5">
           <a class="btn btn--primary" href="/portfolio/projects/">
@@ -196,7 +194,9 @@ const ticker = [
           <span class="slot__name">{tech.name}</span>
           {tech.learning
             ? <span class="tag"><Icon name="book" /><span data-i18n="skills.tag.learning">APRENDIENDO</span></span>
-            : <span class="tag tag--level"><Icon name="check" /><span data-i18n="home.loadout.equipped">EQUIPADO</span></span>}
+            : tech.used
+              ? <span class="tag tag--used"><Icon name="briefcase" /><span data-i18n="skills.tag.used">EN PROYECTOS</span></span>
+              : <span class="tag tag--level"><Icon name="check" /><span data-i18n="skills.tag.known">DOMINIO</span></span>}
         </li>
       ))}
     </ul>

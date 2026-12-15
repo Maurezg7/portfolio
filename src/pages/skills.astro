@@ -5,12 +5,13 @@ import type { IconName } from "../components/Icon.astro";
 import SectionHead from "../components/SectionHead.astro";
 import "../assets/styles/scss/skills.scss";
 
-type Status = "learning" | "next";
+type Status = "used" | "learning" | "next";
 interface Skill { name: string; icon: string; status?: Status; key?: string; level?: "native" | "b1"; wide?: boolean }
 interface Group { title: string; key: string; icon: IconName; code: string; skills: Skill[] }
 
 const dir = "/portfolio/image/languages/";
 const known = (name: string, file: string, wide = false): Skill => ({ name, icon: dir + file, wide });
+const used = (name: string, file: string, wide = false): Skill => ({ name, icon: dir + file, status: "used", wide });
 const learning = (name: string, file: string): Skill => ({ name, icon: dir + file, status: "learning" });
 const next = (name: string, file: string): Skill => ({ name, icon: dir + file, status: "next" });
 
@@ -26,8 +27,8 @@ const groups: Group[] = [
       known("Spring Security", "springsecurity.svg"),
       known("Spring Data JPA", "springdata.svg"),
       known("PostgreSQL", "postgresql.svg"),
-      known("Docker", "docker.svg"),
-      known("Git", "git.svg"),
+      used("Docker", "docker.svg"),
+      used("Git", "git.svg"),
     ],
   },
   {
@@ -36,15 +37,15 @@ const groups: Group[] = [
     icon: "bolt",
     code: "BAY-G",
     skills: [
-      known("Go", "go.svg", true),
-      known("Gin", "gin.svg"),
-      known("Echo", "echo.svg", true),
-      known("Fiber", "fiber.svg", true),
-      known("Chi", "chi.svg", true),
-      known("Gorilla Mux", "gorilla.webp"),
-      known("Beego", "beego.webp"),
-      known("GORM", "gorm.webp"),
-      known("gRPC", "grpc.svg", true),
+      used("Go", "go.svg", true),
+      used("Gin", "gin.svg"),
+      used("Echo", "echo.svg", true),
+      used("Fiber", "fiber.svg", true),
+      used("Chi", "chi.svg", true),
+      used("Gorilla Mux", "gorilla.webp"),
+      used("Beego", "beego.webp"),
+      used("GORM", "gorm.webp"),
+      used("gRPC", "grpc.svg", true),
     ],
   },
   {
@@ -59,7 +60,7 @@ const groups: Group[] = [
     key: "skills.systems",
     icon: "cpu",
     code: "BAY-S",
-    skills: [known("C", "c.svg"), known("C++", "cplusplus.svg")],
+    skills: [used("C", "c.svg"), used("C++", "cplusplus.svg")],
   },
   {
     title: "JAVA · APRENDIENDO",
@@ -123,19 +124,21 @@ const groups: Group[] = [
     key: "skills.games",
     icon: "gamepad",
     code: "GAME",
-    skills: [known("Unity", "unity.svg"), known("Godot", "godotengine.svg")],
+    skills: [used("Unity", "unity.svg"), used("Godot", "godotengine.svg")],
   },
 ];
 
 const all = groups.flatMap((g) => g.skills);
 const total = all.length;
 const learningCount = all.filter((s) => s.status === "learning").length;
-const statusLabel = { learning: "APRENDIENDO", next: "PRÓXIMO" } as const;
+const statusLabel = { used: "EN PROYECTOS", learning: "APRENDIENDO", next: "PRÓXIMO" } as const;
+const statusIcon = { used: "briefcase", learning: "book", next: "clock" } as const;
+const masteredCount = all.filter((s) => !s.status && !s.level && !s.key).length;
 ---
 
 <Layout
   title="Mauro Gomez - Habilidades"
-  description="Habilidades de Mauro Gomez: Java, Spring Boot, React, Go con Gin, Echo, Fiber, Chi, GORM y gRPC, C y C++. Aprendiendo Rust."
+  description="Habilidades de Mauro Gomez: domina Java, Spring Boot, SQL y React. Usó Go, C y C++ en proyectos y está aprendiendo Rust."
 >
   <div class="page skills shell">
     <SectionHead
@@ -147,7 +150,7 @@ const statusLabel = { learning: "APRENDIENDO", next: "PRÓXIMO" } as const;
       code="LOADOUT · FULL"
       title="Habilidades"
       titleKey="skills.label"
-      lead="Lo que uso todos los días, lo que estoy aprendiendo y lo que viene después."
+      lead="Lo que domino, lo que usé en proyectos, lo que estoy aprendiendo y lo que viene después."
       leadKey="skills.lead"
     >
       <dl slot="aside" class="skills__stats" data-activate>
@@ -156,8 +159,8 @@ const statusLabel = { learning: "APRENDIENDO", next: "PRÓXIMO" } as const;
           <dd><span class="lcd" data-ghost="88" data-count={total}>{total}</span></dd>
         </div>
         <div>
-          <dt data-i18n="skills.stat.areas">áreas</dt>
-          <dd><span class="lcd" data-ghost="88" data-count={groups.length}>{groups.length}</span></dd>
+          <dt data-i18n="skills.stat.mastered">dominio</dt>
+          <dd><span class="lcd" data-ghost="88" data-count={masteredCount}>{masteredCount}</span></dd>
         </div>
         <div>
           <dt data-i18n="skills.stat.learning">aprendiendo</dt>
@@ -178,7 +181,8 @@ const statusLabel = { learning: "APRENDIENDO", next: "PRÓXIMO" } as const;
         ))}
       </div>
       <ul class="legend" role="list" aria-label="Estados" data-i18n-aria="skills.legend">
-        <li><i class="led led--still"></i><span data-i18n="home.loadout.equipped">EQUIPADO</span></li>
+        <li><i class="led led--still"></i><span data-i18n="skills.tag.known">DOMINIO</span></li>
+        <li><i class="led led--cyan"></i><span data-i18n="skills.tag.used">EN PROYECTOS</span></li>
         <li><i class="led led--orange"></i><span data-i18n="skills.tag.learning">APRENDIENDO</span></li>
         <li><i class="led led--still led--off"></i><span data-i18n="skills.tag.next">PRÓXIMO</span></li>
       </ul>
@@ -204,14 +208,14 @@ const statusLabel = { learning: "APRENDIENDO", next: "PRÓXIMO" } as const;
           <ul class="bay__grid" role="list" style={`--n:${group.skills.length}`}>
             {group.skills.map((skill) => (
               <li class="module" data-status={skill.status ?? "known"}>
-                <i class:list={["led", "module__led", { "led--orange": skill.status === "learning", "led--still": skill.status !== "learning", "led--off": skill.status === "next" }]} aria-hidden="true"></i>
+                <i class:list={["led", "module__led", { "led--orange": skill.status === "learning", "led--cyan": skill.status === "used", "led--still": skill.status !== "learning", "led--off": skill.status === "next" }]} aria-hidden="true"></i>
                 <span class="module__socket">
                   <img class:list={[{ "is-wide": skill.wide }]} src={skill.icon} alt="" width="40" height="40" loading="lazy" decoding="async" />
                 </span>
                 <span class="module__name" data-i18n={skill.key}>{skill.name}</span>
                 {skill.status && (
-                  <span class:list={["tag", { "tag--next": skill.status === "next" }]}>
-                    <Icon name={skill.status === "learning" ? "book" : "clock"} />
+                  <span class:list={["tag", { "tag--next": skill.status === "next", "tag--used": skill.status === "used" }]}>
+                    <Icon name={statusIcon[skill.status]} />
                     <span data-i18n={`skills.tag.${skill.status}`}>{statusLabel[skill.status]}</span>
                   </span>
                 )}
