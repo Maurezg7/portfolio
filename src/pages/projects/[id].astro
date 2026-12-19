@@ -101,7 +101,7 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
               <span aria-hidden="true">{num("video")}</span><Icon name={head("video").icon} /><span data-i18n={head("video").key}>{head("video").label}</span><i aria-hidden="true"></i>
             </h2>
             <div class="mission__video">
-              <video controls preload="metadata" playsinline poster={`/portfolio/image/projects/${project.image}.webp`}>
+              <video controls preload="metadata" playsinline poster={`/portfolio/image/projects/previews/${project.image}-800.webp`}>
                 <source src={project.video} type="video/mp4" />
               </video>
             </div>

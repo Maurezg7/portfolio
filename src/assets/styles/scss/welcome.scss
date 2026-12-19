@@ -56,7 +56,8 @@
     background:
       conic-gradient(from 168deg at 70% -12%, transparent 0deg, rgba(200, 255, 180, 0.055) 9deg, transparent 18deg),
       conic-gradient(from 186deg at 88% -12%, transparent 0deg, rgba(255, 196, 136, 0.04) 7deg, transparent 14deg);
-    mix-blend-mode: screen;
+    // Sin mix-blend-mode: sobre un fondo casi negro el resultado es el mismo y evita
+    // una pasada de mezcla a pantalla completa en cada cuadro.
     animation: beams 9s ease-in-out infinite alternate;
   }
 
@@ -284,10 +285,11 @@
   width: min(100%, 40rem);
   margin: 0;
 
+  // Capas planas: el orden del DOM (anillos atrás → monitor → anillos adelante) ya da
+  // la profundidad sin preserve-3d, perspective ni translateZ, que recompaginaban todo
+  // el monitor en cada cuadro.
   &__stage {
     position: relative;
-    transform-style: preserve-3d;
-    transform: perspective(1400px) rotateX(calc(var(--py, 0) * -5deg)) rotateY(calc(var(--px, 0) * 9deg));
   }
 
   &__orbit {
@@ -297,14 +299,10 @@
     width: 144%;
     height: 140%;
     pointer-events: none;
-
-    &--back { transform: translateZ(-60px); }
-    &--front { transform: translateZ(70px); }
   }
 
   &__monitor {
     position: relative;
-    transform-style: preserve-3d;
   }
 
   &__screen {
@@ -369,7 +367,6 @@
 
   // Mientras se inspecciona: el monitor queda quieto y sin efectos encima del modelo.
   &.is-inspecting {
-    .unit__stage { transform: none; }
     .unit__orbit, .unit__scan, .unit__lock { opacity: 0; transition: opacity 0.4s ease; }
   }
 
@@ -404,7 +401,6 @@
   &__hud {
     position: absolute;
     inset: 0;
-    transform: translateZ(42px);
     pointer-events: none;
     color: var(--green);
     font: 700 0.6rem/1 var(--font-mono);
@@ -721,9 +717,16 @@
 }
 
 // ---- Animaciones de la portada -----------------------------------------------------
+// Aparición del hero: sólo opacidad y muy breve. El titular es el LCP y se pinta de
+// entrada (sin clip-path, filtros ni retrasos ligados al boot).
 @media (prefers-reduced-motion: no-preference) {
-  .intro { animation: power-on 0.95s var(--ease-out) calc(0.12s + var(--i, 0) * 0.09s) backwards; }
-  .is-boot:not(.boot-skip) .intro { animation-delay: calc(1.45s + var(--i, 0) * 0.09s); }
+  .intro { animation: intro-on 0.22s var(--ease-out) calc(var(--i, 0) * 0.04s) backwards; }
+  .hero__title { animation: none; }
+}
+
+@keyframes intro-on {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes beams { to { opacity: 0.55; transform: translateX(-2%); } }
@@ -748,6 +751,9 @@
 
 // Tablets y móviles: una columna, el monitor debajo del texto.
 @media (max-width: 1023px) {
+  // Haces y cables animados a pantalla completa cuestan CPU/batería sin aportar
+  // legibilidad en pantallas táctiles: el resto de la cabina se mantiene.
+  .hero__beams, .hero__cables { display: none; }
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
@@ -813,8 +819,4 @@
   .hero__socials { display: none; }
   .unit__caption { display: none; }
   .slot__socket { width: 2.8rem; height: 2.8rem; img { width: 1.6rem; height: 1.6rem; } }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .unit__stage { transform: none; }
 }

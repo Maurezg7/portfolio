@@ -20,7 +20,7 @@ function bindBoot() {
   const skip = () => root.classList.add("boot-skip");
   document.querySelector(".boot")?.addEventListener("click", skip, { once: true });
   addEventListener("keydown", skip, { once: true });
-  window.setTimeout(() => root.classList.remove("is-boot", "boot-skip"), 3600);
+  window.setTimeout(() => root.classList.remove("is-boot", "boot-skip"), 1100);
 }
 
 // ---- Texto que se decodifica (capa visual aparte: el texto real no cambia) ---------
@@ -73,10 +73,11 @@ function countUp(el: HTMLElement) {
     return;
   }
   const t0 = performance.now();
-  const dur = 1200;
+  const dur = 700;
   const tick = (now: number) => {
     const p = Math.min(1, (now - t0) / dur);
-    el.textContent = pad(target * (1 - Math.pow(1 - p, 3)), len);
+    const label = pad(target * (1 - Math.pow(1 - p, 3)), len);
+    if (el.textContent !== label) el.textContent = label;
     if (p < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
