@@ -97,6 +97,20 @@ const messages: Record<Lang, Record<string, string>> = {
     "projects.group.work": "WORK EXPERIENCE",
     "projects.group.work.sub": "No Country · work simulation · agile team · October 2026",
     "projects.group.argspace": "My latest hackathon · 2 projects · 1st place in the Football Challenge",
+    "project.domesticpay.badge": "HACKATHON · STELLAR",
+    "project.domesticpay.date": "DECEMBER_2026",
+    "project.domesticpay.desc":
+      "DomesticPay is payroll for domestic workers on Stellar, built for Stellar Hacks: Full Orbit. The employer pays the salary in USDC and, in a single atomic Soroban transaction, the contract repays any open salary advance, moves a share into the worker's emergency fund and sends her the rest. Each payment adds to an on-chain record that becomes a public credit passport and unlocks interest-free advances that repay themselves from the next salary.",
+    "project.domesticpay.points":
+      "One payment, three destinations, one atomic transaction: advance repaid, emergency fund and net to the worker||Rust contract with soroban-sdk 29: 65 tests and CI with rustfmt, clippy and Wasm build||Public 0 to 1000 credit passport with tiers A–D, read on-chain with no API keys or permissions||Interest-free advances deducted automatically from the next salary||Passkey (WebAuthn) accounts for the worker, with a relay that pays the fee through OpenZeppelin Channels||Next.js web app with Freighter, deployed on testnet with payments and advances verifiable on stellar.expert",
+
+    "project.dropi-copilot.badge": "HACKATHON · DROPI",
+    "project.dropi-copilot.date": "DECEMBER_2026",
+    "project.dropi-copilot.desc":
+      "Dropi Copilot is a copilot for cash-on-delivery dropshipping, built for the Dropi Hackathon. Claude writes sales copy for TikTok, Facebook and WhatsApp and drafts the confirmation message and call script, while a return-risk score with fixed, visible rules shows which orders to call before shipping. The app fits in a single HTML file with no CDN or dependencies, imports orders from CSV and accepts your own product sheet.",
+    "project.dropi-copilot.points":
+      "Copy generator for TikTok, Facebook and WhatsApp with Claude, without inventing features or guarantees||Return risk with fixed, visible rules: high (≥ 60), medium (35–59) and low (< 35)||WhatsApp message and call script for high and medium risk orders||Imports orders from CSV and lets you try your own product sheet||A single HTML file with no CDN: runs as a Claude Artifact or locally with an API key||Sample catalog and orders; the Dropi MCP connection is still pending",
+
     "project.tein.badge": "NATIVE APP · RUST",
     "project.tein.date": "DECEMBER_2026",
     "project.tein.desc":
